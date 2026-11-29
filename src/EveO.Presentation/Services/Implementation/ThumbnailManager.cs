@@ -1103,12 +1103,12 @@ namespace EveOPreview.Services
 				if (process.Title != view.Title) // update thumbnail title
 				{
 					viewsRemoved.Add(view.Title);
-					this._configuration.RenameSpotlightClient(view.Title, process.Title);
-					this._configuration.RenameClientLabel(view.Title, process.Title);
-					if (this._spotlightViews.TryGetValue(process.Handle, out IThumbnailView spotlightView))
-					{
-						spotlightView.Title = process.Title;
-					}
+
+					// Spotlight e label são do personagem, não da janela: a config fica no nome
+					// antigo. Mover a config a cada troca fazia todos os clientes na seleção de
+					// personagem disputarem a chave "EVE", e a config de um ia parar em outro.
+					// A view de spotlight é recriada abaixo com a config do personagem novo.
+					this.CloseSpotlightView(process.Handle);
 
 					view.Title = process.Title;
 					viewsAdded.Add(view.Title);

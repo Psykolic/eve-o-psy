@@ -41,7 +41,6 @@ namespace EveOPreview.Configuration
 		Dictionary<string, string> PerClientLabel { get; set; }
 		string GetClientLabel(string currentClient);
 		void SetClientLabel(string currentClient, string label);
-		void RenameClientLabel(string oldTitle, string newTitle);
 
 		bool MinimizeToTray { get; set; }
 
@@ -120,7 +119,6 @@ namespace EveOPreview.Configuration
 		void SetSpotlightLocation(string currentClient, Point location);
 		Rectangle GetSpotlightRegion(string currentClient);
 		void SetSpotlightRegion(string currentClient, Rectangle region);
-		void RenameSpotlightClient(string oldTitle, string newTitle);
 		ZoomAnchor GetZoomAnchor(string currentClient, ZoomAnchor defaultZoomAnchor);
 		void SetThumbnailLocation(string currentClient, string activeClient, Point location);
 
