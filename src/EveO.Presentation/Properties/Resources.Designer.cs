@@ -125,5 +125,17 @@ namespace EveOPreview.Properties {
         internal static string CycleGroupExtrasLabel => ResourceManager.GetString("CycleGroupExtrasLabel", resourceCulture);
 
         internal static string CycleGroupCancelButton => ResourceManager.GetString("CycleGroupCancelButton", resourceCulture);
+
+        internal static string CycleGroupOkButton => ResourceManager.GetString("CycleGroupOkButton", resourceCulture);
+
+        internal static string CycleGroupMoveUpButton => ResourceManager.GetString("CycleGroupMoveUpButton", resourceCulture);
+
+        internal static string CycleGroupMoveDownButton => ResourceManager.GetString("CycleGroupMoveDownButton", resourceCulture);
+
+        internal static string ThumbnailDefaultTitle => ResourceManager.GetString("ThumbnailDefaultTitle", resourceCulture);
+
+        internal static string ThumbnailOverlayTitle => ResourceManager.GetString("ThumbnailOverlayTitle", resourceCulture);
+
+        internal static string ThumbnailOverlayPlaceholder => ResourceManager.GetString("ThumbnailOverlayPlaceholder", resourceCulture);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using EveOPreview.Configuration;
+using EveOPreview.Properties;
 using EveOPreview.Services;
 using System;
 using System.Drawing;
@@ -38,6 +39,10 @@ namespace EveOPreview.View
 			this._areaMouseMoveAction = areaMouseMoveAction;
 
 			InitializeComponent();
+
+			// Textos padrão do overlay; a label por cliente continua vindo da config.
+			this.Text = Resources.ThumbnailOverlayTitle;
+			this.OverlayLabel.Text = Resources.ThumbnailOverlayPlaceholder;
 		}
 
 		private void OverlayArea_MouseEnter(object sender, EventArgs e)

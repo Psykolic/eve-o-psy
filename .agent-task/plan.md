@@ -1,32 +1,26 @@
-# Plano — Localização pt-BR do EVE-O Preview (tarefa 2 de N)
+# Plano — Localização pt-BR (tarefa 2b: fechamento do escopo da T2)
 
-**Task:** eve-o-psy-20261202-ptbr-2 · **Projeto:** eve-o-psy · Continuação direta da T1 (merged como `b83cae5`) — reusar a infra criada lá (`AppLanguage`, `AppStrings`), sem refazer.
-
-## Objetivo desta tarefa
-
-Cobrir a **área de configurações do MainForm** (abas General/Grupos etc.), o **toggle de idioma visível ao usuário**, os **MessageBox restantes** e as **views de thumbnail**. Não é a tradução de tudo (T3/T4 ficam).
+**Task:** eve-o-psy-20261202-ptbr-2b · **Projeto:** eve-o-psy · **Revisão da T2 (merged `2b94e10`)**: o aceite do núcleo passou, mas **as views de thumbnail não foram tocadas** e a varredura de MessageBox ficou incompleta. Esta tarefa fecha o restante. Reusar a infra de T1/T2 (`AppLanguage`, `AppStrings`, satélites resx) — nada novo de infraestrutura.
 
 ## Itens
 
-1. **Toggle de idioma na UI**: controle no grupo General das configurações (`Idioma/Language`, valores en-US/pt-BR), persistido pela config existente, lendo/escrevendo via `AppLanguage`/`Language` da T1. Efeito no próximo início do app — o próprio UI avisa "reinicie para aplicar" (texto traduzido).
-2. **Strings restantes do `MainForm.cs`**: todo `MessageBox.Show(...)` com texto hardcoded passa para recursos (`AppStrings` ou resx do form, o que já estiver em uso no arquivo) — en-US base + pt-BR.
-3. **Abas/painéis de configuração do MainForm**: labels de campos, botões, tooltips e títulos de grupo (General, Grupos de ciclo, Refresh etc.) para pt-BR nos resx.
-4. **Views de thumbnail**: textos fixos de UI em `ThumbnailView`/`ThumbnailOverlay` (não confundir com *labels por cliente*, que são dados do usuário e NÃO devem ser traducidos/alterados).
+1. **ThumbnailView / StaticThumbnailView / LiveThumbnailView / ThumbnailOverlay / StaticThumbnailImage**: textos fixos de UI para recursos com pt-BR (labels por cliente = dados do usuário, intocados).
+2. **Varredura de literais**: em `src/EveO.Presentation` e `src/Eve-O-Preview` (exceto Designer auto-gerado onde `Localizable=false`), `MessageBox.Show("...")` e diálogos com texto hardcoded movem para recursos + pt-BR. Exceção aceitável: strings de log/diagnóstico técnico (não são UI).
+3. **CycleGroupDialog** (diálogo de grupos de ciclo): aparece na lista de arquivos da T2 mas sem satélite próprio — garantir que todas as suas strings de UI saem de recursos com pt-BR.
 
 ## Fora do escopo
 
-- `Spotlight` e janelas especiais (T3) · revisão de glossário com o mantenedor (T4) · docs/README.
+- Spotlight (T3) · glossário com o mantenedor (T4) · docs.
 
-## Aceite (o gate valida)
+## Aceite
 
 1. `./scripts/gate.sh` sai 0.
-2. Teste novo (ou extensão do `LanguageTests`): o `AppLanguage`/config expõe idioma selecionável e persiste ida-e-volta (en-US → pt-BR → en-US) sem perder outros campos do config (o roundtrip do config é testado no repo — não quebrá-lo).
-3. `grep`-equivalente: nenhum `MessageBox.Show("` com literal em `MainForm.cs` (strings via recursos).
-4. Os satélites `.pt-BR.resx` novos têm traduções reais (não placeholder, não duplicatas do en-US).
+2. Os 5 arquivos de view de thumbnail citados não contêm mais literal de UI (strings via recursos) — exceto dados de usuário.
+3. Nenhuma tradução alterada das T1/T2 (só adições).
+4. Teste de roundtrip do config continua passando (não mexer no que não precisa).
 
 ## Restrições
 
 - NÃO tocar em: `.csproj`, `.sln`, `Directory.Build.*`, `global.json`, `nuget.config`, `.github/`, `scripts/`.
-- NÃO mudar comportamento além do idioma e do toggle. A gravação atômica do config (`.tmp` + `.bak`) é contrato — intocada.
-- NÃO traduzir/alterar os *labels por cliente* (dados do usuário).
-- Commits: branch `agent/<task-id>`, PR no GitHub. Corpo do PR lista o que entrou.
+- NÃO mudar comportamento além do idioma; gravação atômica do config intocada.
+- Branch `agent/<task-id>`, PR no GitHub, corpo lista o que entrou.

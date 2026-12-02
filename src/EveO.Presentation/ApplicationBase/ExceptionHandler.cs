@@ -73,7 +73,7 @@ namespace EveOPreview
 					message += Environment.NewLine + Environment.NewLine + AppStrings.CrashLogLabel + logPath;
 				}
 
-				MessageBox.Show(message, @"EVE-O-Preview", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				MessageBox.Show(message, Application.ProductName, MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 			catch
 			{

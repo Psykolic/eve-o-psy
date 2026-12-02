@@ -14,9 +14,9 @@ namespace PreviewToy
         public AboutBox()
         {
             InitializeComponent();
-            this.Text = String.Format("About {0}", AssemblyTitle);
             this.labelProductName.Text = AssemblyProduct;
-            this.labelVersion.Text = String.Format("Version {0}", AssemblyVersion);
+            // Os rótulos já vêm localizados do resx; o número da versão é acrescentado.
+            this.labelVersion.Text = this.labelVersion.Text + " " + AssemblyVersion;
             this.labelCopyright.Text = AssemblyCopyright;
             this.labelCompanyName.Text = AssemblyCompany;
             this.richTextBoxDescription.Rtf =
