@@ -1,4 +1,5 @@
 using System;
+using EveOPreview.Localization;
 
 namespace EveOPreview.Configuration.Implementation
 {
@@ -14,7 +15,7 @@ namespace EveOPreview.Configuration.Implementation
 
 			if (configuration == null)
 			{
-				return result.Add("configuração", "não foi carregada");
+				return result.Add(AppStrings.ConfigurationSection, AppStrings.ConfigurationNotLoaded);
 			}
 
 			ConfigurationValidator.CheckRange(result, nameof(configuration.ThumbnailRefreshPeriod),
@@ -72,8 +73,8 @@ namespace EveOPreview.Configuration.Implementation
 		{
 			if (value < minimum || value > maximum)
 			{
-				result.Add(key, value + " fora da faixa " + minimum + "–" + maximum +
-					"; será ajustado para " + ConfigurationValidator.Clamp(value, minimum, maximum));
+				result.Add(key, AppStrings.Format(AppStrings.ConfigurationValueOutOfRange,
+					value, minimum, maximum, ConfigurationValidator.Clamp(value, minimum, maximum)));
 			}
 		}
 
@@ -86,8 +87,8 @@ namespace EveOPreview.Configuration.Implementation
 			int percent = (int)(value * 100.0);
 			if (percent < ConfigurationLimits.OpacityMinPercent || percent > ConfigurationLimits.OpacityMaxPercent)
 			{
-				result.Add(key, percent + "% fora da faixa " + ConfigurationLimits.OpacityMinPercent + "–" +
-					ConfigurationLimits.OpacityMaxPercent + "%; será ajustado");
+				result.Add(key, AppStrings.Format(AppStrings.ConfigurationPercentOutOfRange,
+					percent, ConfigurationLimits.OpacityMinPercent, ConfigurationLimits.OpacityMaxPercent));
 			}
 		}
 

@@ -18,4 +18,34 @@
   <data name="ExceptionHandler.CrashLogLabel" xml:space="preserve">
     <value>Log de falha: </value>
   </data>
+  <data name="Configuration.Section" xml:space="preserve">
+    <value>configuração</value>
+  </data>
+  <data name="Configuration.NotLoaded" xml:space="preserve">
+    <value>não foi carregada</value>
+  </data>
+  <data name="Configuration.ReadFailed" xml:space="preserve">
+    <value>não foi possível ler ({0})</value>
+  </data>
+  <data name="Configuration.InvalidJson" xml:space="preserve">
+    <value>JSON inválido ({0}); padrões mantidos</value>
+  </data>
+  <data name="Configuration.QuarantinedSuffix" xml:space="preserve">
+    <value> — original guardado em {0}</value>
+  </data>
+  <data name="Configuration.UnexpectedType" xml:space="preserve">
+    <value>valor com tipo inesperado ({0}); mantido o anterior</value>
+  </data>
+  <data name="Configuration.ValueOutOfRange" xml:space="preserve">
+    <value>{0} fora da faixa {1}–{2}; será ajustado para {3}</value>
+  </data>
+  <data name="Configuration.PercentOutOfRange" xml:space="preserve">
+    <value>{0}% fora da faixa {1}–{2}%; será ajustado</value>
+  </data>
+  <data name="Configuration.UpstreamImportedSingle" xml:space="preserve">
+    <value>1 grupo de ciclo importado do formato do aplicativo anterior</value>
+  </data>
+  <data name="Configuration.UpstreamImportedMany" xml:space="preserve">
+    <value>{0} grupos de ciclo importados do formato do aplicativo anterior</value>
+  </data>
 </root>

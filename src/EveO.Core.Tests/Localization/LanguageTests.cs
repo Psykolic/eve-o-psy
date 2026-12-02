@@ -131,6 +131,68 @@ public sealed class LanguageTests : IDisposable
             english);
     }
 
+    [Fact]
+    public void AvisoDeConfigCorrompida_SaiLocalizado()
+    {
+        CultureInfo previousUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            const string jsonInvalido = "{ \"ThumbnailRefreshPeriod\": 500, ";
+
+            CultureInfo.CurrentUICulture = AppLanguage.Resolve(AppLanguage.BrazilianPortuguese);
+            File.WriteAllText(_appConfig.ConfigFileName, jsonInvalido);
+            string portugues = CreateStorage(new ThumbnailConfiguration()).Load().Summary();
+
+            CultureInfo.CurrentUICulture = AppLanguage.Resolve(AppLanguage.English);
+            File.WriteAllText(_appConfig.ConfigFileName, jsonInvalido);
+            string ingles = CreateStorage(new ThumbnailConfiguration()).Load().Summary();
+
+            Assert.Contains("JSON inválido", portugues);
+            Assert.Contains("original guardado em", portugues);
+            Assert.Contains("invalid JSON", ingles);
+            Assert.Contains("original saved as", ingles);
+            Assert.DoesNotContain("inválido", ingles);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousUiCulture;
+        }
+    }
+
+    [Fact]
+    public void AvisoDeValorForaDaFaixa_SaiLocalizado()
+    {
+        CultureInfo previousUiCulture = CultureInfo.CurrentUICulture;
+        try
+        {
+            var config = new ThumbnailConfiguration { ThumbnailZoomFactor = 50 };
+            var validator = new ConfigurationValidator();
+
+            CultureInfo.CurrentUICulture = AppLanguage.Resolve(AppLanguage.BrazilianPortuguese);
+            string portugues = validator.Validate(config).Summary();
+
+            // Números do config aparecem como no JSON, sem separador de milhar.
+            string portuguesComMilhar = validator.Validate(
+                new ThumbnailConfiguration { ThumbnailResizeTimeoutPeriod = 60000 }).Summary();
+
+            CultureInfo.CurrentUICulture = AppLanguage.Resolve(AppLanguage.English);
+            string ingles = validator.Validate(config).Summary();
+
+            Assert.Contains(nameof(ThumbnailConfiguration.ThumbnailZoomFactor), portugues);
+            Assert.Contains("fora da faixa", portugues);
+            Assert.Contains("será ajustado para", portugues);
+            Assert.Contains("60000", portuguesComMilhar);
+            Assert.DoesNotContain("60.000", portuguesComMilhar);
+            Assert.Contains("outside the range", ingles);
+            Assert.Contains("will be adjusted to", ingles);
+            Assert.DoesNotContain("fora da faixa", ingles);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousUiCulture;
+        }
+    }
+
     public void Dispose()
     {
         try
