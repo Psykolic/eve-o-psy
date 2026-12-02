@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using EveOPreview.Localization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -43,7 +44,7 @@ namespace EveOPreview.Configuration.Implementation
 			}
 			catch (IOException exception)
 			{
-				return result.Add(filename, "não foi possível ler (" + exception.Message + ")");
+				return result.Add(filename, AppStrings.Format(AppStrings.ConfigurationReadFailed, exception.Message));
 			}
 
 			JsonSerializerSettings jsonSerializerSettings = new JsonSerializerSettings()
@@ -60,8 +61,10 @@ namespace EveOPreview.Configuration.Implementation
 			catch (JsonException exception)
 			{
 				string copia = ConfigurationStorage.Quarantine(filename);
-				string onde = copia == null ? string.Empty : " — original guardado em " + Path.GetFileName(copia);
-				return result.Add(filename, "JSON inválido (" + exception.Message + "); padrões mantidos" + onde);
+				string onde = copia == null
+					? string.Empty
+					: AppStrings.Format(AppStrings.ConfigurationQuarantinedSuffix, Path.GetFileName(copia));
+				return result.Add(filename, AppStrings.Format(AppStrings.ConfigurationInvalidJson, exception.Message) + onde);
 			}
 
 			string previous = JsonConvert.SerializeObject(this._thumbnailConfiguration);
@@ -75,7 +78,7 @@ namespace EveOPreview.Configuration.Implementation
 				// Tipo inesperado (ex.: "ThumbnailSize": "abc"): restaura o que havia
 				// para não deixar a configuração num estado misto.
 				JsonConvert.PopulateObject(previous, this._thumbnailConfiguration, jsonSerializerSettings);
-				return result.Add(filename, "valor com tipo inesperado (" + exception.Message + "); mantido o anterior");
+				return result.Add(filename, AppStrings.Format(AppStrings.ConfigurationUnexpectedType, exception.Message));
 			}
 
 			// Formato do aplicativo anterior: os grupos trocaram de forma e seriam ignorados.

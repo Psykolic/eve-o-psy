@@ -1,6 +1,7 @@
 using System.IO;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using EveOPreview.Configuration;
 using EveOPreview.Configuration.Implementation;
@@ -64,13 +65,22 @@ public sealed class UpstreamConfigurationImportTests : IDisposable
     [Fact]
     public void Importacao_RegistraAviso()
     {
-        var (_, result) = Carregar(@"{
+        CultureInfo previousUiCulture = CultureInfo.CurrentUICulture;
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("pt-BR");
+        try
+        {
+            var (_, result) = Carregar(@"{
   ""ConfigVersion"": 3,
   ""CycleGroups"": [ { ""ForwardHotkeys"": [ ""F6"" ], ""ClientsOrder"": { ""1"": ""EVE - Um"" } } ]
 }");
 
-        Assert.True(result.HasNotices);
-        Assert.Contains("importado", result.Summary(), StringComparison.OrdinalIgnoreCase);
+            Assert.True(result.HasNotices);
+            Assert.Contains("importado", result.Summary(), StringComparison.OrdinalIgnoreCase);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = previousUiCulture;
+        }
     }
 
     [Fact]

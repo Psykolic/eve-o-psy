@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using EveOPreview.Localization;
 using Newtonsoft.Json.Linq;
 
 namespace EveOPreview.Configuration.Implementation
@@ -65,8 +66,8 @@ namespace EveOPreview.Configuration.Implementation
 			}
 
 			result.AddNotice(importados == 1
-				? "1 grupo de ciclo importado do formato do aplicativo anterior"
-				: importados + " grupos de ciclo importados do formato do aplicativo anterior");
+				? AppStrings.ConfigurationUpstreamImportedSingle
+				: AppStrings.Format(AppStrings.ConfigurationUpstreamImportedMany, importados));
 
 			return true;
 		}

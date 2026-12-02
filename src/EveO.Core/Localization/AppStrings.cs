@@ -18,6 +18,36 @@ namespace EveOPreview.Localization
 
 		public static string CrashLogLabel => AppStrings.GetString("ExceptionHandler.CrashLogLabel");
 
+		/// <summary>Chave exibida antes da mensagem de config não carregada.</summary>
+		public static string ConfigurationSection => AppStrings.GetString("Configuration.Section");
+
+		public static string ConfigurationNotLoaded => AppStrings.GetString("Configuration.NotLoaded");
+
+		public static string ConfigurationReadFailed => AppStrings.GetString("Configuration.ReadFailed");
+
+		public static string ConfigurationInvalidJson => AppStrings.GetString("Configuration.InvalidJson");
+
+		public static string ConfigurationQuarantinedSuffix => AppStrings.GetString("Configuration.QuarantinedSuffix");
+
+		public static string ConfigurationUnexpectedType => AppStrings.GetString("Configuration.UnexpectedType");
+
+		public static string ConfigurationValueOutOfRange => AppStrings.GetString("Configuration.ValueOutOfRange");
+
+		public static string ConfigurationPercentOutOfRange => AppStrings.GetString("Configuration.PercentOutOfRange");
+
+		public static string ConfigurationUpstreamImportedSingle => AppStrings.GetString("Configuration.UpstreamImportedSingle");
+
+		public static string ConfigurationUpstreamImportedMany => AppStrings.GetString("Configuration.UpstreamImportedMany");
+
+		/// <summary>
+		/// Formata um texto de recurso sem separador de milhar: os números citados são os
+		/// do arquivo de configuração e precisam bater com o JSON em qualquer idioma.
+		/// </summary>
+		public static string Format(string format, params object[] args)
+		{
+			return string.Format(CultureInfo.InvariantCulture, format, args);
+		}
+
 		private static string GetString(string name)
 		{
 			// Sem tradução: devolve a chave em vez de null para nunca sumir com o texto.

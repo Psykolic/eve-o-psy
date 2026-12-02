@@ -59,7 +59,8 @@ public sealed class ConfigurationStorageBackupTests : IDisposable
         var result = Storage(new ThumbnailConfiguration()).Load();
 
         Assert.False(result.IsValid);
-        Assert.Contains("guardado em", result.Summary());
+        // O resumo aponta o arquivo guardado, independentemente do idioma em uso.
+        Assert.Contains(".corrupt-", result.Summary());
 
         string[] copias = Directory.GetFiles(_dir, "*.corrupt-*");
         Assert.Single(copias);
