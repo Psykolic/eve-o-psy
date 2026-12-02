@@ -72,6 +72,9 @@ namespace EveOPreview.View
 			EnablePerClientThumbnailsLayoutsCheckBox = new ThemedCheckBox();
 			MinimizeToTrayCheckBox = new ThemedCheckBox();
 			DarkThemeCheckBox = new ThemedCheckBox();
+			LanguageLabel = new Label();
+			LanguageCombo = new ThemedComboBox();
+			LanguageRestartHintLabel = new Label();
 			label1 = new Label();
 			PreventPreviewColorButton = new Panel();
 			PreventPreviewsCheckBox = new ThemedCheckBox();
@@ -257,7 +260,7 @@ namespace EveOPreview.View
 			GeneralTabPage.Margin = new Padding(4);
 			GeneralTabPage.Name = "GeneralTabPage";
 			GeneralTabPage.Padding = new Padding(4);
-			GeneralTabPage.Size = new Size(327, 243);
+			GeneralTabPage.Size = new Size(327, 282);
 			GeneralTabPage.TabIndex = 0;
 			GeneralTabPage.Text = "General";
 			// 
@@ -275,11 +278,14 @@ namespace EveOPreview.View
 			GeneralSettingsPanel.Controls.Add(EnablePerClientThumbnailsLayoutsCheckBox);
 			GeneralSettingsPanel.Controls.Add(DarkThemeCheckBox);
 			GeneralSettingsPanel.Controls.Add(MinimizeToTrayCheckBox);
+			GeneralSettingsPanel.Controls.Add(LanguageRestartHintLabel);
+			GeneralSettingsPanel.Controls.Add(LanguageCombo);
+			GeneralSettingsPanel.Controls.Add(LanguageLabel);
 			GeneralSettingsPanel.Dock = DockStyle.Fill;
 			GeneralSettingsPanel.Location = new Point(4, 4);
 			GeneralSettingsPanel.Margin = new Padding(4);
 			GeneralSettingsPanel.Name = "GeneralSettingsPanel";
-			GeneralSettingsPanel.Size = new Size(319, 235);
+			GeneralSettingsPanel.Size = new Size(319, 274);
 			GeneralSettingsPanel.TabIndex = 18;
 			// 
 			// HideCaptionOnClientsCheckBox
@@ -421,6 +427,38 @@ namespace EveOPreview.View
 			MinimizeToTrayCheckBox.Text = "Minimize to System Tray";
 			MinimizeToTrayCheckBox.UseVisualStyleBackColor = true;
 			MinimizeToTrayCheckBox.CheckedChanged += OptionChanged_Handler;
+			// 
+			// LanguageLabel
+			// 
+			LanguageLabel.AutoSize = true;
+			LanguageLabel.Location = new Point(9, 232);
+			LanguageLabel.Margin = new Padding(4, 0, 4, 0);
+			LanguageLabel.Name = "LanguageLabel";
+			LanguageLabel.Size = new Size(59, 15);
+			LanguageLabel.TabIndex = 29;
+			LanguageLabel.Text = "Language";
+			// 
+			// LanguageCombo
+			// 
+			LanguageCombo.DropDownStyle = ComboBoxStyle.DropDownList;
+			LanguageCombo.FormattingEnabled = true;
+			LanguageCombo.Location = new Point(66, 229);
+			LanguageCombo.Margin = new Padding(4);
+			LanguageCombo.Name = "LanguageCombo";
+			LanguageCombo.Size = new Size(128, 23);
+			LanguageCombo.TabIndex = 30;
+			LanguageCombo.SelectedIndexChanged += OptionChanged_Handler;
+			// 
+			// LanguageRestartHintLabel
+			// 
+			LanguageRestartHintLabel.ForeColor = SystemColors.GrayText;
+			LanguageRestartHintLabel.Location = new Point(198, 229);
+			LanguageRestartHintLabel.Margin = new Padding(4, 0, 4, 0);
+			LanguageRestartHintLabel.Name = "LanguageRestartHintLabel";
+			LanguageRestartHintLabel.Size = new Size(114, 32);
+			LanguageRestartHintLabel.TabIndex = 31;
+			LanguageRestartHintLabel.Text = "Restart to apply";
+			LanguageRestartHintLabel.TextAlign = ContentAlignment.MiddleLeft;
 			// 
 			// ThumbnailTabPage
 			// 
@@ -1592,6 +1630,8 @@ namespace EveOPreview.View
 			resources.ApplyResources(EnablePerClientThumbnailsLayoutsCheckBox, "EnablePerClientThumbnailsLayoutsCheckBox");
 			resources.ApplyResources(DarkThemeCheckBox, "DarkThemeCheckBox");
 			resources.ApplyResources(MinimizeToTrayCheckBox, "MinimizeToTrayCheckBox");
+			resources.ApplyResources(LanguageLabel, "LanguageLabel");
+			resources.ApplyResources(LanguageRestartHintLabel, "LanguageRestartHintLabel");
 			resources.ApplyResources(ThumbnailTabPage, "ThumbnailTabPage");
 			resources.ApplyResources(label1, "label1");
 			resources.ApplyResources(PreventPreviewsCheckBox, "PreventPreviewsCheckBox");
@@ -1701,6 +1741,9 @@ namespace EveOPreview.View
 		private CheckBox EnablePerClientThumbnailsLayoutsCheckBox;
 		private CheckBox MinimizeToTrayCheckBox;
 		private CheckBox DarkThemeCheckBox;
+		private Label LanguageLabel;
+		private ComboBox LanguageCombo;
+		private Label LanguageRestartHintLabel;
 		private NumericUpDown ThumbnailsWidthNumericEdit;
 		private NumericUpDown ThumbnailsHeightNumericEdit;
 		private TrackBar ThumbnailOpacityTrackBar;

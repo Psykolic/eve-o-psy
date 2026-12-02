@@ -188,4 +188,34 @@
   <data name="SpotlightFullWindow" xml:space="preserve">
     <value>Full window</value>
   </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageRestartHint" xml:space="preserve">
+    <value>Restart to apply</value>
+  </data>
+  <data name="AnimationStyleOriginal" xml:space="preserve">
+    <value>Original animation</value>
+  </data>
+  <data name="AnimationStyleNone" xml:space="preserve">
+    <value>No animation</value>
+  </data>
+  <data name="CycleGroupDialogTitle" xml:space="preserve">
+    <value>Group {0}</value>
+  </data>
+  <data name="CycleGroupForwardLabel" xml:space="preserve">
+    <value>Forward (one key):</value>
+  </data>
+  <data name="CycleGroupBackwardLabel" xml:space="preserve">
+    <value>Backward (one key):</value>
+  </data>
+  <data name="CycleGroupClientsLabel" xml:space="preserve">
+    <value>Clients (● = open now; check and use ▲▼ to reorder):</value>
+  </data>
+  <data name="CycleGroupExtrasLabel" xml:space="preserve">
+    <value>Also keeps: {0}</value>
+  </data>
+  <data name="CycleGroupCancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
 </root>

@@ -16,6 +16,9 @@ namespace EveOPreview.View
 		/// <summary>Tema escuro da janela (fase 3 do layout).</summary>
 		bool DarkTheme { get; set; }
 
+		/// <summary>Idioma da interface ("en-US"/"pt-BR"); passa a valer no próximo início.</summary>
+		string Language { get; set; }
+
 		double ThumbnailOpacity { get; set; }
 		double SpotlightOpacity { get; set; }
 		IList<string> SpotlightClients { get; }

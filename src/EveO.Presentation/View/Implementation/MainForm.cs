@@ -1,5 +1,6 @@
 using EveOPreview.Services;
 using EveOPreview.Configuration;
+using EveOPreview.Localization;
 using EveOPreview.Properties;
 using System;
 using System.Collections.Generic;
@@ -204,7 +205,7 @@ namespace EveOPreview.View
 			this.SuspendLayout();
 
 			this.ContentTabControl.Visible = false;
-			this.ClientSize = new Size(455, 388);
+			this.ClientSize = new Size(455, 418);
 
 			this._contentHost = new Panel
 			{
@@ -335,6 +336,8 @@ namespace EveOPreview.View
 		private void CenterLayoutPages()
 		{
 			int largura = Math.Max(320, this._contentHost.ClientSize.Width - 8);
+			// A altura útil do host acomoda o seletor de idioma no fim da aba General.
+			int altura = Math.Max(243, this._contentHost.ClientSize.Height - 8);
 
 			foreach (Panel pagina in this._layoutPages)
 			{
@@ -342,6 +345,7 @@ namespace EveOPreview.View
 				{
 					pagina.Location = new Point(4, 4);
 					pagina.Width = largura;
+					pagina.Height = altura;
 				}
 			}
 		}
@@ -436,9 +440,18 @@ namespace EveOPreview.View
 
 			// Items em vez de DataSource: o data binding recria os itens e volta o
 			// DrawMode para Normal, o que quebrava o desenho do tema no combo.
+			// A ordem dos itens acompanha os valores de ViewAnimationStyle (0 e 1).
 			this.AnimationStyleCombo.Items.Clear();
-			this.AnimationStyleCombo.Items.AddRange(Enum.GetValues(typeof(AnimationStyle)).Cast<object>().ToArray());
+			this.AnimationStyleCombo.Items.Add(Resources.AnimationStyleOriginal);
+			this.AnimationStyleCombo.Items.Add(Resources.AnimationStyleNone);
 			this.AnimationStyleCombo.SelectedIndex = 0;
+
+			// O idioma só vale no próximo início: trocar a cultura agora não recria
+			// os textos já carregados. O combo apenas grava a escolha na configuração.
+			this.LanguageCombo.Items.Clear();
+			this.LanguageCombo.Items.Add(new LanguageOption(AppLanguage.English, "English"));
+			this.LanguageCombo.Items.Add(new LanguageOption(AppLanguage.BrazilianPortuguese, "Português (Brasil)"));
+			this.LanguageCombo.SelectedIndex = 0;
 
 			// A aba Grupos e construida em codigo (nao no Designer gerado) e a navegacao
 			// em blocos substitui o TabControl: as telas viram paineis num host unico.
@@ -453,6 +466,41 @@ namespace EveOPreview.View
 		}
 
 		private bool _darkTheme;
+
+		/// <summary>
+		/// Idioma da interface ("en-US"/"pt-BR"). A escolha é gravada na configuração e
+		/// passa a valer no próximo início do aplicativo; o combo ao lado avisa disso.
+		/// </summary>
+		public string Language
+		{
+			get => this.LanguageCombo.SelectedItem is LanguageOption option
+				? option.Code
+				: AppLanguage.English;
+			set
+			{
+				string code = AppLanguage.Normalize(value);
+				int indice = 0;
+
+				for (int i = 0; i < this.LanguageCombo.Items.Count; i++)
+				{
+					if (this.LanguageCombo.Items[i] is LanguageOption candidate && candidate.Code == code)
+					{
+						indice = i;
+						break;
+					}
+				}
+
+				this._suppressEvents = true;
+				try
+				{
+					this.LanguageCombo.SelectedIndex = indice;
+				}
+				finally
+				{
+					this._suppressEvents = false;
+				}
+			}
+		}
 
 		/// <summary>Tema escuro da janela (fase 3 do layout). Aplica na hora ao mudar.</summary>
 		public bool DarkTheme
@@ -587,7 +635,8 @@ namespace EveOPreview.View
 		}
 		public ViewAnimationStyle WindowsAnimationStyle
 		{
-			get => (ViewAnimationStyle)this.AnimationStyleCombo.SelectedItem;
+			// A ordem dos itens do combo acompanha os valores do enum.
+			get => (ViewAnimationStyle)Math.Max(0, this.AnimationStyleCombo.SelectedIndex);
 			set => this.AnimationStyleCombo.SelectedIndex = (int)value;
 		}
 
@@ -1036,7 +1085,7 @@ namespace EveOPreview.View
 				+ Environment.NewLine + Environment.NewLine + details
 				+ Environment.NewLine + Environment.NewLine
 				+ Resources.ConfigWarningOutro,
-				"EVE-O Preview", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+				this.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		}
 
 		public void RefreshZoomSettings()
@@ -1417,6 +1466,22 @@ namespace EveOPreview.View
 
 			this.OptionChanged_Handler(sender, e);
 
+		}
+
+		/// <summary>Item do combo de idioma: código canônico e nome no próprio idioma.</summary>
+		private sealed class LanguageOption
+		{
+			private readonly string _displayName;
+
+			public LanguageOption(string code, string displayName)
+			{
+				this.Code = code;
+				this._displayName = displayName;
+			}
+
+			public string Code { get; }
+
+			public override string ToString() => this._displayName;
 		}
 	}
 }

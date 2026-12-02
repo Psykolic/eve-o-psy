@@ -105,5 +105,25 @@ namespace EveOPreview.Properties {
         internal static string SpotlightNotSelected => ResourceManager.GetString("SpotlightNotSelected", resourceCulture);
 
         internal static string SpotlightFullWindow => ResourceManager.GetString("SpotlightFullWindow", resourceCulture);
+
+        internal static string LanguageLabel => ResourceManager.GetString("LanguageLabel", resourceCulture);
+
+        internal static string LanguageRestartHint => ResourceManager.GetString("LanguageRestartHint", resourceCulture);
+
+        internal static string AnimationStyleOriginal => ResourceManager.GetString("AnimationStyleOriginal", resourceCulture);
+
+        internal static string AnimationStyleNone => ResourceManager.GetString("AnimationStyleNone", resourceCulture);
+
+        internal static string CycleGroupDialogTitle => ResourceManager.GetString("CycleGroupDialogTitle", resourceCulture);
+
+        internal static string CycleGroupForwardLabel => ResourceManager.GetString("CycleGroupForwardLabel", resourceCulture);
+
+        internal static string CycleGroupBackwardLabel => ResourceManager.GetString("CycleGroupBackwardLabel", resourceCulture);
+
+        internal static string CycleGroupClientsLabel => ResourceManager.GetString("CycleGroupClientsLabel", resourceCulture);
+
+        internal static string CycleGroupExtrasLabel => ResourceManager.GetString("CycleGroupExtrasLabel", resourceCulture);
+
+        internal static string CycleGroupCancelButton => ResourceManager.GetString("CycleGroupCancelButton", resourceCulture);
     }
 }

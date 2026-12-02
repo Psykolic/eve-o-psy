@@ -187,4 +187,10 @@ O programa NÃO
 • interage com o EVE Online exceto para;
     - redimensioná-lo ou trazê-lo para a frente</value>
   </data>
+  <data name="LanguageLabel.Text" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="LanguageRestartHintLabel.Text" xml:space="preserve">
+    <value>Reinicie para aplicar</value>
+  </data>
 </root>
