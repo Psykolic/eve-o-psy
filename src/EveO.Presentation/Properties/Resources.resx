@@ -117,4 +117,75 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="NavGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="NavThumbnail" xml:space="preserve">
+    <value>Thumbnail</value>
+  </data>
+  <data name="NavZoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="NavOverlay" xml:space="preserve">
+    <value>Overlay</value>
+  </data>
+  <data name="NavActiveClients" xml:space="preserve">
+    <value>Active Clients</value>
+  </data>
+  <data name="NavGroups" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="NavSpotlight" xml:space="preserve">
+    <value>Spotlight</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="GroupsReadOnlyHint" xml:space="preserve">
+    <value>Read-only</value>
+  </data>
+  <data name="GroupsEditButton" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="GroupsClearButton" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="GroupsNewButton" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="GroupsOpenFileButton" xml:space="preserve">
+    <value>File…</value>
+  </data>
+  <data name="GroupsDialogTitle" xml:space="preserve">
+    <value>Groups</value>
+  </data>
+  <data name="GroupsAllConfigured" xml:space="preserve">
+    <value>All five groups are configured. Use Clear to free one.</value>
+  </data>
+  <data name="GroupConflictWarning" xml:space="preserve">
+    <value>Warning:
+
+</value>
+  </data>
+  <data name="GroupDescriptionNoHotkey" xml:space="preserve">
+    <value>group {0} — no hotkey</value>
+  </data>
+  <data name="GroupDescription" xml:space="preserve">
+    <value>group {0} — {1}  ⟲ {2}</value>
+  </data>
+  <data name="ConfigWarningIntro" xml:space="preserve">
+    <value>The configuration (EVE-O-Preview.json) was adjusted on startup:</value>
+  </data>
+  <data name="ConfigWarningOutro" xml:space="preserve">
+    <value>Values outside the range were corrected. The file is rewritten when saving.</value>
+  </data>
+  <data name="SpotlightHotkeyHint" xml:space="preserve">
+    <value>Drag edges · Shift = free · Shift+right = crop</value>
+  </data>
+  <data name="SpotlightNotSelected" xml:space="preserve">
+    <value>Not a spotlight client</value>
+  </data>
+  <data name="SpotlightFullWindow" xml:space="preserve">
+    <value>Full window</value>
+  </data>
 </root>

@@ -5,6 +5,12 @@ namespace EveOPreview.Configuration
 {
 	public interface IThumbnailConfiguration
 	{
+		/// <summary>
+		/// Idioma da interface em formato BCP-47 ("en-US" padrão, "pt-BR").
+		/// Valor ausente ou desconhecido cai em "en-US" sem aviso.
+		/// </summary>
+		string Language { get; set; }
+
 		List<string> CycleGroup1ForwardHotkeys { get; set; }
 		List<string> CycleGroup1BackwardHotkeys { get; set; }
 		Dictionary<string, int> CycleGroup1ClientsOrder { get; set; }

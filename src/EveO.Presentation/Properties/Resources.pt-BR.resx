@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NavGeneral" xml:space="preserve">
+    <value>Geral</value>
+  </data>
+  <data name="NavThumbnail" xml:space="preserve">
+    <value>Miniatura</value>
+  </data>
+  <data name="NavZoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="NavOverlay" xml:space="preserve">
+    <value>Sobreposição</value>
+  </data>
+  <data name="NavActiveClients" xml:space="preserve">
+    <value>Clientes ativos</value>
+  </data>
+  <data name="NavGroups" xml:space="preserve">
+    <value>Grupos</value>
+  </data>
+  <data name="NavSpotlight" xml:space="preserve">
+    <value>Destaque</value>
+  </data>
+  <data name="NavAbout" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="GroupsReadOnlyHint" xml:space="preserve">
+    <value>Somente leitura</value>
+  </data>
+  <data name="GroupsEditButton" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="GroupsClearButton" xml:space="preserve">
+    <value>Limpar</value>
+  </data>
+  <data name="GroupsNewButton" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="GroupsOpenFileButton" xml:space="preserve">
+    <value>Arquivo…</value>
+  </data>
+  <data name="GroupsDialogTitle" xml:space="preserve">
+    <value>Grupos</value>
+  </data>
+  <data name="GroupsAllConfigured" xml:space="preserve">
+    <value>Os cinco grupos já estão configurados. Use Limpar para liberar um.</value>
+  </data>
+  <data name="GroupConflictWarning" xml:space="preserve">
+    <value>Atenção:
+
+</value>
+  </data>
+  <data name="GroupDescriptionNoHotkey" xml:space="preserve">
+    <value>grupo {0} — sem atalho</value>
+  </data>
+  <data name="GroupDescription" xml:space="preserve">
+    <value>grupo {0} — {1}  ⟲ {2}</value>
+  </data>
+  <data name="ConfigWarningIntro" xml:space="preserve">
+    <value>A configuração (EVE-O-Preview.json) foi ajustada ao abrir:</value>
+  </data>
+  <data name="ConfigWarningOutro" xml:space="preserve">
+    <value>Os valores fora da faixa foram corrigidos. O arquivo é regravado ao salvar.</value>
+  </data>
+  <data name="SpotlightHotkeyHint" xml:space="preserve">
+    <value>Arraste as bordas · Shift = livre · Shift+direito = recorte</value>
+  </data>
+  <data name="SpotlightNotSelected" xml:space="preserve">
+    <value>Não é um cliente em destaque</value>
+  </data>
+  <data name="SpotlightFullWindow" xml:space="preserve">
+    <value>Janela inteira</value>
+  </data>
+</root>

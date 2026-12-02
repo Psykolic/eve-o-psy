@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using EveOPreview.Localization;
 using Newtonsoft.Json;
 
 namespace EveOPreview.Configuration.Implementation
@@ -25,6 +26,9 @@ namespace EveOPreview.Configuration.Implementation
 		public ThumbnailConfiguration()
 		{
 			this.ConfigVersion = ThumbnailConfiguration.CURRENT_CONFIG_VERSION;
+
+			// Idioma da interface; o valor invalido e normalizado em ApplyRestrictions.
+			this.Language = AppLanguage.English;
 
 			this.CycleGroup1ForwardHotkeys = new List<string> { "F14", "Control+F14" };
 			this.CycleGroup1BackwardHotkeys = new List<string> { "F13", "Control+F13" };
@@ -179,6 +183,10 @@ namespace EveOPreview.Configuration.Implementation
 
 		[JsonProperty("ConfigVersion")]
 		public int ConfigVersion { get; set; }
+
+		/// <summary>Idioma da interface ("en-US" padrao, "pt-BR").</summary>
+		[JsonProperty("Language")]
+		public string Language { get; set; }
 
 		[JsonIgnore]
 		public Dictionary<string, bool> CycleGroupExclusions { get; set; }
@@ -642,6 +650,9 @@ namespace EveOPreview.Configuration.Implementation
 		public void ApplyRestrictions()
 		{
 			this.MigrateLegacySettings();
+
+			// Idioma fora da lista suportada volta para o padrao, sem aviso nem excecao.
+			this.Language = AppLanguage.Normalize(this.Language);
 
 #if LINUX
 			this.ThumbnailRefreshPeriod = ThumbnailConfiguration.ApplyRestrictions(this.ThumbnailRefreshPeriod, ConfigurationLimits.RefreshPeriodMin, ConfigurationLimits.RefreshPeriodMax);

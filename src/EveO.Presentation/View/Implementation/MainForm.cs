@@ -32,7 +32,7 @@ namespace EveOPreview.View
 
 		public void ShowGroupMessage(string message)
 		{
-			MessageBox.Show(message, "Grupos", MessageBoxButtons.OK, MessageBoxIcon.Information);
+			MessageBox.Show(message, Resources.GroupsDialogTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
 		}
 
 		/// <summary>
@@ -100,7 +100,7 @@ namespace EveOPreview.View
 		{
 			if (grupo.ForwardHotkeys.Count == 0 && grupo.BackwardHotkeys.Count == 0)
 			{
-				return "grupo " + grupo.Number + " — sem atalho";
+				return string.Format(Resources.GroupDescriptionNoHotkey, grupo.Number);
 			}
 
 			string avancar = grupo.ForwardHotkeys.Count == 0
@@ -110,7 +110,7 @@ namespace EveOPreview.View
 				? "—"
 				: string.Join(" / ", grupo.BackwardHotkeys);
 
-			return "grupo " + grupo.Number + " — " + avancar + "  ⟲ " + voltar;
+			return string.Format(Resources.GroupDescription, grupo.Number, avancar, voltar);
 		}
 
 		private void BuildCycleGroupsPanel()
@@ -134,7 +134,7 @@ namespace EveOPreview.View
 			{
 				Dock = DockStyle.Top,
 				Height = 30,
-				Text = "Somente leitura",
+				Text = Resources.GroupsReadOnlyHint,
 				TextAlign = ContentAlignment.MiddleLeft,
 				AutoEllipsis = true
 			};
@@ -148,7 +148,7 @@ namespace EveOPreview.View
 
 			var editar = new System.Windows.Forms.Button
 			{
-				Text = "Editar",
+				Text = Resources.GroupsEditButton,
 				Width = 70,
 				Dock = DockStyle.Right
 			};
@@ -156,7 +156,7 @@ namespace EveOPreview.View
 
 			var limpar = new System.Windows.Forms.Button
 			{
-				Text = "Limpar",
+				Text = Resources.GroupsClearButton,
 				Width = 70,
 				Dock = DockStyle.Right
 			};
@@ -164,7 +164,7 @@ namespace EveOPreview.View
 
 			var novo = new System.Windows.Forms.Button
 			{
-				Text = "Novo",
+				Text = Resources.GroupsNewButton,
 				Width = 60,
 				Dock = DockStyle.Right
 			};
@@ -172,7 +172,7 @@ namespace EveOPreview.View
 
 			var abrirArquivo = new System.Windows.Forms.Button
 			{
-				Text = "Arquivo…",
+				Text = Resources.GroupsOpenFileButton,
 				Width = 80,
 				Dock = DockStyle.Right
 			};
@@ -232,14 +232,14 @@ namespace EveOPreview.View
 
 			var telas = new List<(string Titulo, string Glifo, Panel Conteudo)>
 			{
-				("General", "\uE713", (Panel)this.ContentTabControl.TabPages[0].Controls[0]),
-				("Thumbnail", "\uE890", (Panel)this.ContentTabControl.TabPages[1].Controls[0]),
-				("Zoom", "\uE71E", (Panel)this.ContentTabControl.TabPages[2].Controls[0]),
-				("Overlay", "\uE7C3", (Panel)this.ContentTabControl.TabPages[3].Controls[0]),
-				("Active Clients", "\uE716", (Panel)this.ContentTabControl.TabPages[4].Controls[0]),
-				("Grupos", "\uE8FD", this._groupsPanel),
-				("Spotlight", "\uE706", (Panel)this.ContentTabControl.TabPages[5].Controls[0]),
-				("About", "\uE946", (Panel)this.ContentTabControl.TabPages[6].Controls[0])
+				(Resources.NavGeneral, "\uE713", (Panel)this.ContentTabControl.TabPages[0].Controls[0]),
+				(Resources.NavThumbnail, "\uE890", (Panel)this.ContentTabControl.TabPages[1].Controls[0]),
+				(Resources.NavZoom, "\uE71E", (Panel)this.ContentTabControl.TabPages[2].Controls[0]),
+				(Resources.NavOverlay, "\uE7C3", (Panel)this.ContentTabControl.TabPages[3].Controls[0]),
+				(Resources.NavActiveClients, "\uE716", (Panel)this.ContentTabControl.TabPages[4].Controls[0]),
+				(Resources.NavGroups, "\uE8FD", this._groupsPanel),
+				(Resources.NavSpotlight, "\uE706", (Panel)this.ContentTabControl.TabPages[5].Controls[0]),
+				(Resources.NavAbout, "\uE946", (Panel)this.ContentTabControl.TabPages[6].Controls[0])
 			};
 
 			for (int indice = 0; indice < telas.Count; indice++)
@@ -972,8 +972,8 @@ namespace EveOPreview.View
 			string hotkey = hotkeyInfo?.Replace("Control+", "Ctrl+") ?? string.Empty;
 
 			this.SpotlightHotkeyLabel.Text = string.IsNullOrEmpty(hotkey)
-				? "Drag edges · Shift = free · Shift+right = crop"
-				: $"{hotkey} · drag edges · Shift = free · Shift+right = crop";
+				? Resources.SpotlightHotkeyHint
+				: $"{hotkey} · {Resources.SpotlightHotkeyHint}";
 		}
 
 		public void SetSpotlightRegionInfo(string title, Rectangle region)
@@ -1001,11 +1001,11 @@ namespace EveOPreview.View
 			}
 			else if (!isSpotlight)
 			{
-				this.SpotlightRegionValueLabel.Text = "Not a spotlight client";
+				this.SpotlightRegionValueLabel.Text = Resources.SpotlightNotSelected;
 			}
 			else if (!hasRegion)
 			{
-				this.SpotlightRegionValueLabel.Text = "Full window";
+				this.SpotlightRegionValueLabel.Text = Resources.SpotlightFullWindow;
 			}
 			else
 			{
@@ -1032,10 +1032,10 @@ namespace EveOPreview.View
 		public void ShowConfigurationWarning(string details)
 		{
 			MessageBox.Show(
-				"A configuração (EVE-O-Preview.json) foi ajustada ao abrir:"
+				Resources.ConfigWarningIntro
 				+ Environment.NewLine + Environment.NewLine + details
 				+ Environment.NewLine + Environment.NewLine
-				+ "Os valores fora da faixa foram corrigidos. O arquivo é regravado ao salvar.",
+				+ Resources.ConfigWarningOutro,
 				"EVE-O Preview", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		}
 

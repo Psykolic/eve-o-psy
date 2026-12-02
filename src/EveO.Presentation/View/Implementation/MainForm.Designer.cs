@@ -1575,6 +1575,65 @@ namespace EveOPreview.View
 			TrayMenu.Name = "contextMenuStrip1";
 			TrayMenu.Size = new Size(154, 76);
 			// 
+			// Localização: os textos em inglês acima servem de padrão; o resx
+			// (e o .pt-BR.resx ao lado) sobrescreve conforme a cultura de UI.
+			// 
+			resources.ApplyResources(RestoreWindowMenuItem, "RestoreWindowMenuItem");
+			resources.ApplyResources(ExitMenuItem, "ExitMenuItem");
+			resources.ApplyResources(TitleMenuItem, "TitleMenuItem");
+			resources.ApplyResources(GeneralTabPage, "GeneralTabPage");
+			resources.ApplyResources(HideCaptionOnClientsCheckBox, "HideCaptionOnClientsCheckBox");
+			resources.ApplyResources(label4, "label4");
+			resources.ApplyResources(MinimizeInactiveClientsCheckBox, "MinimizeInactiveClientsCheckBox");
+			resources.ApplyResources(EnableClientLayoutTrackingCheckBox, "EnableClientLayoutTrackingCheckBox");
+			resources.ApplyResources(HideActiveClientThumbnailCheckBox, "HideActiveClientThumbnailCheckBox");
+			resources.ApplyResources(ShowThumbnailsAlwaysOnTopCheckBox, "ShowThumbnailsAlwaysOnTopCheckBox");
+			resources.ApplyResources(HideThumbnailsOnLostFocusCheckBox, "HideThumbnailsOnLostFocusCheckBox");
+			resources.ApplyResources(EnablePerClientThumbnailsLayoutsCheckBox, "EnablePerClientThumbnailsLayoutsCheckBox");
+			resources.ApplyResources(DarkThemeCheckBox, "DarkThemeCheckBox");
+			resources.ApplyResources(MinimizeToTrayCheckBox, "MinimizeToTrayCheckBox");
+			resources.ApplyResources(ThumbnailTabPage, "ThumbnailTabPage");
+			resources.ApplyResources(label1, "label1");
+			resources.ApplyResources(PreventPreviewsCheckBox, "PreventPreviewsCheckBox");
+			resources.ApplyResources(ThumbnailSnapToGridCheckBox, "ThumbnailSnapToGridCheckBox");
+			resources.ApplyResources(SnapYLabel, "SnapYLabel");
+			resources.ApplyResources(SnapXLabel, "SnapXLabel");
+			resources.ApplyResources(LockThumbnailLocationCheckbox, "LockThumbnailLocationCheckbox");
+			resources.ApplyResources(KeepAspectRatioCheckBox, "KeepAspectRatioCheckBox");
+			resources.ApplyResources(HeigthLabel, "HeigthLabel");
+			resources.ApplyResources(WidthLabel, "WidthLabel");
+			resources.ApplyResources(OpacityLabel, "OpacityLabel");
+			resources.ApplyResources(SpotlightOpacityLabel, "SpotlightOpacityLabel");
+			resources.ApplyResources(ZoomTabPage, "ZoomTabPage");
+			resources.ApplyResources(ZoomFactorLabel, "ZoomFactorLabel");
+			resources.ApplyResources(ZoomAnchorLabel, "ZoomAnchorLabel");
+			resources.ApplyResources(EnableThumbnailZoomCheckBox, "EnableThumbnailZoomCheckBox");
+			resources.ApplyResources(OverlayTabPage, "OverlayTabPage");
+			resources.ApplyResources(label5, "label5");
+			resources.ApplyResources(LabelOverlayLabelFont, "LabelOverlayLabelFont");
+			resources.ApplyResources(btnLabelFont, "btnLabelFont");
+			resources.ApplyResources(label3, "label3");
+			resources.ApplyResources(label2, "label2");
+			resources.ApplyResources(HighlightColorLabel, "HighlightColorLabel");
+			resources.ApplyResources(EnableActiveClientHighlightCheckBox, "EnableActiveClientHighlightCheckBox");
+			resources.ApplyResources(ShowThumbnailOverlaysCheckBox, "ShowThumbnailOverlaysCheckBox");
+			resources.ApplyResources(ShowThumbnailFramesCheckBox, "ShowThumbnailFramesCheckBox");
+			resources.ApplyResources(ClientsTabPage, "ClientsTabPage");
+			resources.ApplyResources(ClientLabelHintLabel, "ClientLabelHintLabel");
+			resources.ApplyResources(ThumbnailsListLabel, "ThumbnailsListLabel");
+			resources.ApplyResources(SpotlightTabPage, "SpotlightTabPage");
+			resources.ApplyResources(SpotlightListLabel, "SpotlightListLabel");
+			resources.ApplyResources(SpotlightRegionLabel, "SpotlightRegionLabel");
+			resources.ApplyResources(SpotlightRegionValueLabel, "SpotlightRegionValueLabel");
+			resources.ApplyResources(ClearSpotlightRegionButton, "ClearSpotlightRegionButton");
+			resources.ApplyResources(AboutTabPage, "AboutTabPage");
+			resources.ApplyResources(CreditMaintLabel, "CreditMaintLabel");
+			resources.ApplyResources(DocumentationLinkLabel, "DocumentationLinkLabel");
+			resources.ApplyResources(VersionLabel, "VersionLabel");
+			resources.ApplyResources(NameLabel, "NameLabel");
+			resources.ApplyResources(DocumentationLink, "DocumentationLink");
+			resources.ApplyResources(NotifyIcon, "NotifyIcon");
+			// 
 			// MainForm
 			// 
 			AutoScaleDimensions = new SizeF(7F, 15F);

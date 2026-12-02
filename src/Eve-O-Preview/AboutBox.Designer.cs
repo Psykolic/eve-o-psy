@@ -27,6 +27,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AboutBox));
             this.tableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
             this.logoPictureBox = new System.Windows.Forms.PictureBox();
             this.labelProductName = new System.Windows.Forms.Label();
@@ -150,6 +151,16 @@
             this.richTextBoxDescription.TabIndex = 25;
             this.richTextBoxDescription.Text = "Description";
             // 
+            // Localização: o resx traz os textos padrão (inglês) e o .pt-BR.resx
+            // sobrescreve conforme a cultura de UI.
+            // 
+            resources.ApplyResources(this.labelProductName, "labelProductName");
+            resources.ApplyResources(this.labelVersion, "labelVersion");
+            resources.ApplyResources(this.labelCopyright, "labelCopyright");
+            resources.ApplyResources(this.labelCompanyName, "labelCompanyName");
+            resources.ApplyResources(this.okButton, "okButton");
+            resources.ApplyResources(this.richTextBoxDescription, "richTextBoxDescription");
+            // 
             // AboutBox
             // 
             this.AcceptButton = this.okButton;
@@ -166,6 +177,7 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "About EVE-O Preview";
+            resources.ApplyResources(this, "$this");
             this.tableLayoutPanel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.logoPictureBox)).EndInit();
             this.ResumeLayout(false);
