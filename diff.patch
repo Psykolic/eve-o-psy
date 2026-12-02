@@ -1,0 +1,1495 @@
+diff --git a/.agent-task/attempts.jsonl b/.agent-task/attempts.jsonl
+new file mode 100644
+index 0000000..9fcd68d
+--- /dev/null
++++ b/.agent-task/attempts.jsonl
+@@ -0,0 +1 @@
++{"n":1,"agent_exit":0,"verify_exit":0,"secs":540,"ts":1796249968}
+diff --git a/.agent-task/plan.md b/.agent-task/plan.md
+new file mode 100644
+index 0000000..f66436b
+--- /dev/null
++++ b/.agent-task/plan.md
+@@ -0,0 +1,40 @@
++# Plano — Localização pt-BR do EVE-O Preview (tarefa 1 de N)
++
++**Task:** eve-o-psy-20261202-ptbr-1 · **Projeto:** eve-o-psy · **Autorizada pelo mantenedor em 02/12** (diretriz de 22/11: funcionalidade nova exige decisão explícita do mantenedor — dada).
++
++## Objetivo desta tarefa
++
++Criar a **infraestrutura de localização** e aplicar pt-BR na **primeira leva** de superfícies de UI. Não é a tradução total do app.
++
++## Decisões de projeto
++
++1. Mecanismo: assemblies satélite do WinForms — arquivos `.pt-BR.resx` ao lado dos `.resx` existentes + `CurrentUICulture` definida antes da criação do MainForm. Zero dependência nova.
++2. Config: nova chave `Language` no arquivo de configuração (valores `"en-US"` padrão | `"pt-BR"`). Valor inválido/ausente → `en-US` silenciosamente (o padrão do app para config inválida é resetar com aviso; aqui o campo é simples: ignora inválido e usa padrão).
++3. A cultura aplica-se a UI (CurrentUICulture). CurrentCulture (formatos numéricos/data) **não** muda — evitar efeitos colaterais.
++4. Inglês permanece fallback natural (resx base). Nenhuma string deve sumir em nenhum idioma.
++
++## Escopo desta tarefa (primeira leva)
++
++- `MainForm` (janela principal: menus, títulos, labels)
++- `AboutBox` (sobre)
++- Mensagens de `ExceptionHandler` (diálogos de erro comuns) via `Resources.resx` (mover strings hardcoded para recursos, pt-BR incluído)
++
++**Fora do escopo** (tarefas futuras): ThumbnailView/Overlay, Settings avançado, Spotlight, demais diálogos.
++
++## Aceite (o gate valida)
++
++1. `./scripts/gate.sh` sai 0 (restore + build Release + testes de núcleo).
++2. **Teste novo**: com `Language = "pt-BR"`, o ResourceManager retorna a string pt-BR de uma chave conhecida; com `en-US` (ou ausente), retorna a inglesa.
++3. **Teste novo**: config com `Language` inválido carrega em `en-US` sem exceção.
++4. Persistência: fechar/abrir mantém `Language` (a gravação do config é atômica — padrão do repo, não alterar).
++5. `MainForm.resx` e `AboutBox.resx` tornam-se localizáveis (`Localizable=true`) e ganham `.pt-BR.resx` correspondentes com traduções reais (não placeholder).
++
++## Restrições
++
++- NÃO tocar em: `.csproj`, `.sln`, `Directory.Build.*`, `global.json`, `nuget.config`, `.github/`, `scripts/`.
++- NÃO mudar comportamento além do idioma; NÃO refatorar além do necessário para extrair strings.
++- Commits: branch `agent/<task-id>`, PR no **GitHub** (repo canônico). Corpo do PR lista o que entrou e o que ficou para as próximas tarefas.
++
++## Para as tarefas seguintes (não executar agora)
++
++T2: Settings dialog + diálogos secundários · T3: Thumbnails/Overlay/Spotlight · T4: revisão de termos (glossário EVE: "cliente", "visor", "grupo de ciclo") com o dono.
+diff --git a/.agent-task/prompt.txt b/.agent-task/prompt.txt
+new file mode 100644
+index 0000000..8799283
+--- /dev/null
++++ b/.agent-task/prompt.txt
+@@ -0,0 +1,14 @@
++Você é um agente autônomo trabalhando dentro de um git worktree.
++
++Leia, nesta ordem:
++1. AGENTS.md — regras do repo, comandos de build/test, não-negociáveis
++2. .agent-task/task.md — a tarefa
++3. .agent-task/advisor.md — se existir, orientação de um revisor independente
++
++Regras:
++- Trabalhe apenas dentro deste worktree. Nunca toque em arquivos fora dele.
++- Rode o script de verificação do projeto (documentado no AGENTS.md) até sair 0. Se não conseguir, pare e explique.
++- Nunca rode git push, nunca crie tag, nunca altere .github/workflows.
++- Se travar três vezes no mesmo erro, pare e escreva o diagnóstico em
++  .agent-task/blocked.md.
++- Prefira a menor mudança que resolve a tarefa. Não refatore de passagem.
+diff --git a/.agent-task/task.md b/.agent-task/task.md
+new file mode 100644
+index 0000000..67981a5
+--- /dev/null
++++ b/.agent-task/task.md
+@@ -0,0 +1,10 @@
++# Localizacao pt-BR: infraestrutura + primeira leva (MainForm/AboutBox/ExceptionHandler)
++
++- projeto: `eve-o-psy`
++- classe: `normal`
++- id: `eve-o-psy-20261202-ptbr-1`
++- referência: `—`
++
++## Descrição
++
++Implementar a infraestrutura de localizacao pt-BR conforme o plano em refs/agent/eve-o-psy-20261202-ptbr-1/plan (fetch via bin/handoff). Aceite no plano: gate 0 + 2 testes novos + resx localizaveis com traducoes reais.
+diff --git a/.agent-task/test.log b/.agent-task/test.log
+new file mode 100644
+index 0000000..cfb9d3d
+--- /dev/null
++++ b/.agent-task/test.log
+@@ -0,0 +1,27 @@
++== restore ==
++  Determining projects to restore...
++/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EVE-O-Preview.sln]
++  All projects are up-to-date for restore.
++== build (Release) ==
++/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved.
++  Eve-O-Mock -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/Eve-O-Mock/bin/Release/net8.0-windows/ExeFile.dll
++  EveO.Core -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Core/bin/Release/net8.0/EveO.Core.dll
++  EveO.Core.Tests -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Core.Tests/bin/Release/net8.0/EveO.Core.Tests.dll
++  EveO.Infrastructure -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Infrastructure/bin/Release/net8.0-windows8.0/EveO.Infrastructure.dll
++  EveO.Presentation -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Presentation/bin/Release/net8.0-windows8.0/EveO.Presentation.dll
++  Eve-O-Preview -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/bin/net8.0-windows8.0/EVE-O-Preview.dll
++  EveO.Tests -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Tests/bin/Release/net8.0-windows8.0/EveO.Tests.dll
++
++Build succeeded.
++
++/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved.
++    1 Warning(s)
++    0 Error(s)
++
++Time Elapsed 00:00:02.03
++== testes de nucleo (net8.0, sem WinForms) ==
++Test run for /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-1/src/EveO.Core.Tests/bin/Release/net8.0/EveO.Core.Tests.dll (.NETCoreApp,Version=v8.0)
++A total of 1 test files matched the specified pattern.
++
++Passed!  - Failed:     0, Passed:   208, Skipped:     0, Total:   208, Duration: 851 ms - EveO.Core.Tests.dll (net8.0)
++== gate ok ==
+diff --git a/src/Eve-O-Preview/AboutBox.Designer.cs b/src/Eve-O-Preview/AboutBox.Designer.cs
+index 82dd819..2c188c1 100644
+--- a/src/Eve-O-Preview/AboutBox.Designer.cs
++++ b/src/Eve-O-Preview/AboutBox.Designer.cs
+@@ -27,6 +27,7 @@
+         /// </summary>
+         private void InitializeComponent()
+         {
++            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AboutBox));
+             this.tableLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
+             this.logoPictureBox = new System.Windows.Forms.PictureBox();
+             this.labelProductName = new System.Windows.Forms.Label();
+@@ -150,6 +151,16 @@
+             this.richTextBoxDescription.TabIndex = 25;
+             this.richTextBoxDescription.Text = "Description";
+             // 
++            // Localização: o resx traz os textos padrão (inglês) e o .pt-BR.resx
++            // sobrescreve conforme a cultura de UI.
++            // 
++            resources.ApplyResources(this.labelProductName, "labelProductName");
++            resources.ApplyResources(this.labelVersion, "labelVersion");
++            resources.ApplyResources(this.labelCopyright, "labelCopyright");
++            resources.ApplyResources(this.labelCompanyName, "labelCompanyName");
++            resources.ApplyResources(this.okButton, "okButton");
++            resources.ApplyResources(this.richTextBoxDescription, "richTextBoxDescription");
++            // 
+             // AboutBox
+             // 
+             this.AcceptButton = this.okButton;
+@@ -166,6 +177,7 @@
+             this.ShowInTaskbar = false;
+             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+             this.Text = "About EVE-O Preview";
++            resources.ApplyResources(this, "$this");
+             this.tableLayoutPanel.ResumeLayout(false);
+             ((System.ComponentModel.ISupportInitialize)(this.logoPictureBox)).EndInit();
+             this.ResumeLayout(false);
+diff --git a/src/Eve-O-Preview/AboutBox.pt-BR.resx b/src/Eve-O-Preview/AboutBox.pt-BR.resx
+new file mode 100644
+index 0000000..bebff43
+--- /dev/null
++++ b/src/Eve-O-Preview/AboutBox.pt-BR.resx
+@@ -0,0 +1,36 @@
++﻿<?xml version="1.0" encoding="utf-8"?>
++<root>
++  <resheader name="resmimetype">
++    <value>text/microsoft-resx</value>
++  </resheader>
++  <resheader name="version">
++    <value>2.0</value>
++  </resheader>
++  <resheader name="reader">
++    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <resheader name="writer">
++    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <data name="$this.Text" xml:space="preserve">
++    <value>Sobre o EVE-O Preview</value>
++  </data>
++  <data name="labelProductName.Text" xml:space="preserve">
++    <value>Nome do produto</value>
++  </data>
++  <data name="labelVersion.Text" xml:space="preserve">
++    <value>Versão</value>
++  </data>
++  <data name="labelCopyright.Text" xml:space="preserve">
++    <value>Direitos autorais</value>
++  </data>
++  <data name="labelCompanyName.Text" xml:space="preserve">
++    <value>Nome da empresa</value>
++  </data>
++  <data name="okButton.Text" xml:space="preserve">
++    <value>&amp;OK</value>
++  </data>
++  <data name="richTextBoxDescription.Text" xml:space="preserve">
++    <value>Descrição</value>
++  </data>
++</root>
+diff --git a/src/Eve-O-Preview/AboutBox.resx b/src/Eve-O-Preview/AboutBox.resx
+index 29dcb1b..e3e0110 100644
+--- a/src/Eve-O-Preview/AboutBox.resx
++++ b/src/Eve-O-Preview/AboutBox.resx
+@@ -117,4 +117,25 @@
+   <resheader name="writer">
+     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+   </resheader>
++  <data name="$this.Text" xml:space="preserve">
++    <value>About EVE-O Preview</value>
++  </data>
++  <data name="labelProductName.Text" xml:space="preserve">
++    <value>Product Name</value>
++  </data>
++  <data name="labelVersion.Text" xml:space="preserve">
++    <value>Version</value>
++  </data>
++  <data name="labelCopyright.Text" xml:space="preserve">
++    <value>Copyright</value>
++  </data>
++  <data name="labelCompanyName.Text" xml:space="preserve">
++    <value>Company Name</value>
++  </data>
++  <data name="okButton.Text" xml:space="preserve">
++    <value>&amp;OK</value>
++  </data>
++  <data name="richTextBoxDescription.Text" xml:space="preserve">
++    <value>Description</value>
++  </data>
+ </root>
+\ No newline at end of file
+diff --git a/src/Eve-O-Preview/Program.cs b/src/Eve-O-Preview/Program.cs
+index e3877ff..555cbed 100644
+--- a/src/Eve-O-Preview/Program.cs
++++ b/src/Eve-O-Preview/Program.cs
+@@ -2,6 +2,7 @@ using System;
+ using System.Threading;
+ using System.Windows.Forms;
+ using EveOPreview.Configuration;
++using EveOPreview.Localization;
+ using EveOPreview.Presenters;
+ using EveOPreview.Services;
+ using EveOPreview.View;
+@@ -36,6 +37,10 @@ namespace EveOPreview
+ 
+ 			IApplicationController controller = CompositionRoot.Create();
+ 
++			// Antes de qualquer janela: o ResourceManager resolve pela CurrentUICulture
++			// no momento em que o formulário é construído.
++			Program.ApplyLanguage(controller);
++
+ 			Program.InitializeWinForms();
+ 
+ 			Application.SetCompatibleTextRenderingDefault(false);
+@@ -67,6 +72,20 @@ namespace EveOPreview
+ 			}
+ 		}
+ 
++		private static void ApplyLanguage(IApplicationController controller)
++		{
++			try
++			{
++				IConfigurationStorage storage = controller.Create<IConfigurationStorage>();
++				AppLanguage.Apply(AppLanguage.ReadFromConfigurationFile(storage.GetConfigurationFilePath()));
++			}
++			catch (Exception)
++			{
++				// Qualquer falha ao ler o idioma não impede o aplicativo de abrir.
++				AppLanguage.Apply(AppLanguage.English);
++			}
++		}
++
+ 		private static void InitializeWinForms()
+ 		{
+ 			Application.EnableVisualStyles();
+diff --git a/src/EveO.Core.Tests/Localization/LanguageTests.cs b/src/EveO.Core.Tests/Localization/LanguageTests.cs
+new file mode 100644
+index 0000000..60ea354
+--- /dev/null
++++ b/src/EveO.Core.Tests/Localization/LanguageTests.cs
+@@ -0,0 +1,116 @@
++using System;
++using System.Globalization;
++using System.IO;
++using EveOPreview.Configuration;
++using EveOPreview.Configuration.Implementation;
++using EveOPreview.Localization;
++
++namespace EveO.Core.Tests.Localization;
++
++/// <summary>
++/// O idioma da interface vem do arquivo de configuração. "pt-BR" troca os textos
++/// localizados; qualquer outro valor cai em "en-US" sem exceção nem aviso.
++/// </summary>
++public sealed class LanguageTests : IDisposable
++{
++    private readonly string _dir;
++    private readonly StubAppConfig _appConfig;
++
++    public LanguageTests()
++    {
++        _dir = Path.Combine(Path.GetTempPath(), "eveo-language-" + Guid.NewGuid().ToString("N"));
++        Directory.CreateDirectory(_dir);
++        _appConfig = new StubAppConfig { ConfigFileName = Path.Combine(_dir, "EVE-O-Preview.json") };
++    }
++
++    private ConfigurationStorage CreateStorage(ThumbnailConfiguration config)
++        => new(_appConfig, config, new ConfigurationValidator());
++
++    [Fact]
++    public void IdiomaPtBr_RetornaTextoEmPortuguesEPersisteNoArquivo()
++    {
++        File.WriteAllText(_appConfig.ConfigFileName, "{ \"Language\": \"pt-BR\" }");
++        var config = new ThumbnailConfiguration();
++
++        var result = CreateStorage(config).Load();
++
++        Assert.True(result.IsValid, result.Summary());
++        Assert.Equal(AppLanguage.BrazilianPortuguese, config.Language);
++
++        CultureInfo previousUiCulture = CultureInfo.CurrentUICulture;
++        CultureInfo previousDefaultUiCulture = CultureInfo.DefaultThreadCurrentUICulture;
++        CultureInfo previousCulture = CultureInfo.CurrentCulture;
++
++        try
++        {
++            AppLanguage.Apply(config.Language);
++
++            Assert.Equal(AppLanguage.BrazilianPortuguese, CultureInfo.CurrentUICulture.Name);
++            // Só a cultura de UI muda; formatos de número/data continuam os do sistema.
++            Assert.Equal(previousCulture, CultureInfo.CurrentCulture);
++
++            string portuguese = AppStrings.ResourceManager.GetString("ExceptionHandler.ExceptionMessage");
++            string english = AppStrings.ResourceManager.GetString(
++                "ExceptionHandler.ExceptionMessage",
++                AppLanguage.Resolve(AppLanguage.English));
++
++            Assert.Equal(
++                "O EVE-O-Preview encontrou um problema e precisa ser fechado. As informações adicionais foram salvas no arquivo de log de falha.",
++                portuguese);
++            Assert.NotEqual(english, portuguese);
++        }
++        finally
++        {
++            CultureInfo.CurrentUICulture = previousUiCulture;
++            CultureInfo.DefaultThreadCurrentUICulture = previousDefaultUiCulture;
++        }
++
++        // Fechar e abrir de novo: a gravação atômica mantém a escolha do usuário.
++        CreateStorage(config).Save();
++        var reloaded = new ThumbnailConfiguration();
++        CreateStorage(reloaded).Load();
++
++        Assert.Equal(AppLanguage.BrazilianPortuguese, reloaded.Language);
++    }
++
++    [Fact]
++    public void IdiomaInvalido_CarregaEmInglesSemExcecao()
++    {
++        File.WriteAllText(_appConfig.ConfigFileName, "{ \"Language\": \"klingon\" }");
++        var config = new ThumbnailConfiguration();
++
++        Exception error = Record.Exception(() => CreateStorage(config).Load());
++
++        Assert.Null(error);
++        Assert.Equal(AppLanguage.English, config.Language);
++        Assert.Equal(AppLanguage.English, AppLanguage.ReadFromConfigurationFile(_appConfig.ConfigFileName));
++
++        string english = AppStrings.ResourceManager.GetString(
++            "ExceptionHandler.ExceptionMessage",
++            AppLanguage.Resolve(config.Language));
++
++        Assert.Equal(
++            "EVE-O-Preview has encountered a problem and needs to close. Additional information has been saved in the crash log file.",
++            english);
++    }
++
++    public void Dispose()
++    {
++        try
++        {
++            Directory.Delete(_dir, true);
++        }
++        catch (IOException)
++        {
++        }
++    }
++
++    private sealed class StubAppConfig : IAppConfig
++    {
++        public string ConfigFileName { get; set; } = string.Empty;
++
++        public bool MetricsEnabled { get; set; }
++
++        public string MetricsSnapshotPath { get; set; }
++    }
++}
+diff --git a/src/EveO.Core/Configuration/Implementation/ThumbnailConfiguration.cs b/src/EveO.Core/Configuration/Implementation/ThumbnailConfiguration.cs
+index 6eca9a3..29413c0 100644
+--- a/src/EveO.Core/Configuration/Implementation/ThumbnailConfiguration.cs
++++ b/src/EveO.Core/Configuration/Implementation/ThumbnailConfiguration.cs
+@@ -2,6 +2,7 @@ using System;
+ using System.Collections.Generic;
+ using System.Drawing;
+ using System.Linq;
++using EveOPreview.Localization;
+ using Newtonsoft.Json;
+ 
+ namespace EveOPreview.Configuration.Implementation
+@@ -26,6 +27,9 @@ namespace EveOPreview.Configuration.Implementation
+ 		{
+ 			this.ConfigVersion = ThumbnailConfiguration.CURRENT_CONFIG_VERSION;
+ 
++			// Idioma da interface; o valor invalido e normalizado em ApplyRestrictions.
++			this.Language = AppLanguage.English;
++
+ 			this.CycleGroup1ForwardHotkeys = new List<string> { "F14", "Control+F14" };
+ 			this.CycleGroup1BackwardHotkeys = new List<string> { "F13", "Control+F13" };
+ 			this.CycleGroup1ClientsOrder = new Dictionary<string, int>
+@@ -180,6 +184,10 @@ namespace EveOPreview.Configuration.Implementation
+ 		[JsonProperty("ConfigVersion")]
+ 		public int ConfigVersion { get; set; }
+ 
++		/// <summary>Idioma da interface ("en-US" padrao, "pt-BR").</summary>
++		[JsonProperty("Language")]
++		public string Language { get; set; }
++
+ 		[JsonIgnore]
+ 		public Dictionary<string, bool> CycleGroupExclusions { get; set; }
+ 
+@@ -643,6 +651,9 @@ namespace EveOPreview.Configuration.Implementation
+ 		{
+ 			this.MigrateLegacySettings();
+ 
++			// Idioma fora da lista suportada volta para o padrao, sem aviso nem excecao.
++			this.Language = AppLanguage.Normalize(this.Language);
++
+ #if LINUX
+ 			this.ThumbnailRefreshPeriod = ThumbnailConfiguration.ApplyRestrictions(this.ThumbnailRefreshPeriod, ConfigurationLimits.RefreshPeriodMin, ConfigurationLimits.RefreshPeriodMax);
+ #else
+diff --git a/src/EveO.Core/Configuration/Interface/IThumbnailConfiguration.cs b/src/EveO.Core/Configuration/Interface/IThumbnailConfiguration.cs
+index 8f838e6..0a172c8 100644
+--- a/src/EveO.Core/Configuration/Interface/IThumbnailConfiguration.cs
++++ b/src/EveO.Core/Configuration/Interface/IThumbnailConfiguration.cs
+@@ -5,6 +5,12 @@ namespace EveOPreview.Configuration
+ {
+ 	public interface IThumbnailConfiguration
+ 	{
++		/// <summary>
++		/// Idioma da interface em formato BCP-47 ("en-US" padrão, "pt-BR").
++		/// Valor ausente ou desconhecido cai em "en-US" sem aviso.
++		/// </summary>
++		string Language { get; set; }
++
+ 		List<string> CycleGroup1ForwardHotkeys { get; set; }
+ 		List<string> CycleGroup1BackwardHotkeys { get; set; }
+ 		Dictionary<string, int> CycleGroup1ClientsOrder { get; set; }
+diff --git a/src/EveO.Core/Localization/AppLanguage.cs b/src/EveO.Core/Localization/AppLanguage.cs
+new file mode 100644
+index 0000000..c2faf35
+--- /dev/null
++++ b/src/EveO.Core/Localization/AppLanguage.cs
+@@ -0,0 +1,73 @@
++using System;
++using System.Globalization;
++using System.IO;
++using Newtonsoft.Json.Linq;
++
++namespace EveOPreview.Localization
++{
++	/// <summary>
++	/// Idiomas que a interface aceita hoje. A cultura de UI e a única alterada:
++	/// a <see cref="CultureInfo.CurrentCulture"/> (formatos de número e data) fica como está.
++	/// </summary>
++	public static class AppLanguage
++	{
++		public const string English = "en-US";
++
++		public const string BrazilianPortuguese = "pt-BR";
++
++		/// <summary>
++		/// Traduz o valor gravado na configuração para uma cultura suportada.
++		/// Qualquer coisa diferente de "pt-BR" (inclusive nulo ou vazio) cai em inglês.
++		/// </summary>
++		public static CultureInfo Resolve(string language)
++		{
++			bool isPortuguese = string.Equals(
++				(language ?? string.Empty).Trim(),
++				AppLanguage.BrazilianPortuguese,
++				StringComparison.OrdinalIgnoreCase);
++
++			return CultureInfo.GetCultureInfo(isPortuguese ? AppLanguage.BrazilianPortuguese : AppLanguage.English);
++		}
++
++		/// <summary>Valor canônico do idioma, pronto para ser gravado de volta no arquivo.</summary>
++		public static string Normalize(string language)
++		{
++			return AppLanguage.Resolve(language).Name;
++		}
++
++		/// <summary>
++		/// Aplica o idioma na thread atual e nas próximas. Chamar antes de construir as
++		/// janelas: o <c>ResourceManager</c> resolve pela cultura de UI no momento da criação.
++		/// </summary>
++		public static void Apply(string language)
++		{
++			CultureInfo culture = AppLanguage.Resolve(language);
++
++			CultureInfo.CurrentUICulture = culture;
++			CultureInfo.DefaultThreadCurrentUICulture = culture;
++		}
++
++		/// <summary>
++		/// Lê apenas a chave <c>Language</c> do arquivo de configuração, sem carregar o
++		/// restante. Arquivo ausente, JSON inválido ou valor desconhecido resultam em
++		/// "en-US" — o idioma nunca impede o aplicativo de abrir.
++		/// </summary>
++		public static string ReadFromConfigurationFile(string path)
++		{
++			try
++			{
++				if (string.IsNullOrEmpty(path) || !File.Exists(path))
++				{
++					return AppLanguage.English;
++				}
++
++				JObject parsed = JObject.Parse(File.ReadAllText(path));
++				return AppLanguage.Normalize(parsed.Value<string>("Language"));
++			}
++			catch (Exception)
++			{
++				return AppLanguage.English;
++			}
++		}
++	}
++}
+diff --git a/src/EveO.Core/Localization/AppStrings.cs b/src/EveO.Core/Localization/AppStrings.cs
+new file mode 100644
+index 0000000..77e6ec7
+--- /dev/null
++++ b/src/EveO.Core/Localization/AppStrings.cs
+@@ -0,0 +1,27 @@
++using System.Globalization;
++using System.Resources;
++
++namespace EveOPreview.Localization
++{
++	/// <summary>
++	/// Textos de interface que precisam existir no Core para serem testados no gate
++	/// (mensagens do handler de exceção, usado antes de a UI estar disponível).
++	/// </summary>
++	public static class AppStrings
++	{
++		private const string ResourceBaseName = "EveOPreview.Localization.AppStrings";
++
++		public static ResourceManager ResourceManager { get; } =
++			new ResourceManager(ResourceBaseName, typeof(AppStrings).Assembly);
++
++		public static string ExceptionMessage => AppStrings.GetString("ExceptionHandler.ExceptionMessage");
++
++		public static string CrashLogLabel => AppStrings.GetString("ExceptionHandler.CrashLogLabel");
++
++		private static string GetString(string name)
++		{
++			// Sem tradução: devolve a chave em vez de null para nunca sumir com o texto.
++			return AppStrings.ResourceManager.GetString(name, CultureInfo.CurrentUICulture) ?? name;
++		}
++	}
++}
+diff --git a/src/EveO.Core/Localization/AppStrings.pt-BR.resx b/src/EveO.Core/Localization/AppStrings.pt-BR.resx
+new file mode 100644
+index 0000000..14d3bef
+--- /dev/null
++++ b/src/EveO.Core/Localization/AppStrings.pt-BR.resx
+@@ -0,0 +1,21 @@
++﻿<?xml version="1.0" encoding="utf-8"?>
++<root>
++  <resheader name="resmimetype">
++    <value>text/microsoft-resx</value>
++  </resheader>
++  <resheader name="version">
++    <value>2.0</value>
++  </resheader>
++  <resheader name="reader">
++    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <resheader name="writer">
++    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <data name="ExceptionHandler.ExceptionMessage" xml:space="preserve">
++    <value>O EVE-O-Preview encontrou um problema e precisa ser fechado. As informações adicionais foram salvas no arquivo de log de falha.</value>
++  </data>
++  <data name="ExceptionHandler.CrashLogLabel" xml:space="preserve">
++    <value>Log de falha: </value>
++  </data>
++</root>
+diff --git a/src/EveO.Core/Localization/AppStrings.resx b/src/EveO.Core/Localization/AppStrings.resx
+new file mode 100644
+index 0000000..6b274d4
+--- /dev/null
++++ b/src/EveO.Core/Localization/AppStrings.resx
+@@ -0,0 +1,21 @@
++﻿<?xml version="1.0" encoding="utf-8"?>
++<root>
++  <resheader name="resmimetype">
++    <value>text/microsoft-resx</value>
++  </resheader>
++  <resheader name="version">
++    <value>2.0</value>
++  </resheader>
++  <resheader name="reader">
++    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <resheader name="writer">
++    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <data name="ExceptionHandler.ExceptionMessage" xml:space="preserve">
++    <value>EVE-O-Preview has encountered a problem and needs to close. Additional information has been saved in the crash log file.</value>
++  </data>
++  <data name="ExceptionHandler.CrashLogLabel" xml:space="preserve">
++    <value>Crash log: </value>
++  </data>
++</root>
+diff --git a/src/EveO.Presentation/ApplicationBase/ExceptionHandler.cs b/src/EveO.Presentation/ApplicationBase/ExceptionHandler.cs
+index 4470554..ea9aadb 100644
+--- a/src/EveO.Presentation/ApplicationBase/ExceptionHandler.cs
++++ b/src/EveO.Presentation/ApplicationBase/ExceptionHandler.cs
+@@ -10,6 +10,7 @@ using System.Security.Cryptography;
+ using System.Text;
+ using System.Threading;
+ using System.Windows.Forms;
++using EveOPreview.Localization;
+ using EveOPreview.Services;
+ using EveOPreview.Services.Interop;
+ 
+@@ -28,8 +29,6 @@ namespace EveOPreview
+ 		private const uint GR_GDIOBJECTS = 0;
+ 		private const uint GR_USEROBJECTS = 1;
+ 
+-		private const string EXCEPTION_MESSAGE = "EVE-O-Preview has encountered a problem and needs to close. Additional information has been saved in the crash log file.";
+-
+ 		private static readonly DateTime ProcessStartUtc = DateTime.UtcNow;
+ 
+ 		public void SetupExceptionHandlers()
+@@ -68,10 +67,10 @@ namespace EveOPreview
+ 
+ 			try
+ 			{
+-				string message = ExceptionHandler.EXCEPTION_MESSAGE;
++				string message = AppStrings.ExceptionMessage;
+ 				if (!string.IsNullOrEmpty(logPath))
+ 				{
+-					message += Environment.NewLine + Environment.NewLine + "Crash log: " + logPath;
++					message += Environment.NewLine + Environment.NewLine + AppStrings.CrashLogLabel + logPath;
+ 				}
+ 
+ 				MessageBox.Show(message, @"EVE-O-Preview", MessageBoxButtons.OK, MessageBoxIcon.Error);
+diff --git a/src/EveO.Presentation/Presenters/Implementation/MainFormPresenter.cs b/src/EveO.Presentation/Presenters/Implementation/MainFormPresenter.cs
+index 7b630e2..cf66964 100644
+--- a/src/EveO.Presentation/Presenters/Implementation/MainFormPresenter.cs
++++ b/src/EveO.Presentation/Presenters/Implementation/MainFormPresenter.cs
+@@ -7,6 +7,7 @@ using System.Linq;
+ using EveOPreview.Configuration;
+ using EveOPreview.Services;
+ using EveOPreview.Mediator.Messages;
++using EveOPreview.Properties;
+ using EveOPreview.View;
+ using MediatR;
+ 
+@@ -286,7 +287,7 @@ namespace EveOPreview.Presenters
+ 
+ 				if (conflitos.Count > 0)
+ 				{
+-					this.View.ShowGroupMessage("Atenção:\n\n" + string.Join("\n", conflitos));
++					this.View.ShowGroupMessage(Resources.GroupConflictWarning + string.Join("\n", conflitos));
+ 				}
+ 
+ 				CycleGroupEditor.SetGroup(this._configuration, numero,
+@@ -318,7 +319,7 @@ namespace EveOPreview.Presenters
+ 
+ 			if (livre == null)
+ 			{
+-				this.View.ShowGroupMessage("Os cinco grupos já estão configurados. Use Limpar para liberar um.");
++				this.View.ShowGroupMessage(Resources.GroupsAllConfigured);
+ 				return;
+ 			}
+ 
+diff --git a/src/EveO.Presentation/Properties/Resources.Designer.cs b/src/EveO.Presentation/Properties/Resources.Designer.cs
+index aea7a5f..03f74c7 100644
+--- a/src/EveO.Presentation/Properties/Resources.Designer.cs
++++ b/src/EveO.Presentation/Properties/Resources.Designer.cs
+@@ -59,5 +59,51 @@ namespace EveOPreview.Properties {
+                 resourceCulture = value;
+             }
+         }
++
++        internal static string NavGeneral => ResourceManager.GetString("NavGeneral", resourceCulture);
++
++        internal static string NavThumbnail => ResourceManager.GetString("NavThumbnail", resourceCulture);
++
++        internal static string NavZoom => ResourceManager.GetString("NavZoom", resourceCulture);
++
++        internal static string NavOverlay => ResourceManager.GetString("NavOverlay", resourceCulture);
++
++        internal static string NavActiveClients => ResourceManager.GetString("NavActiveClients", resourceCulture);
++
++        internal static string NavGroups => ResourceManager.GetString("NavGroups", resourceCulture);
++
++        internal static string NavSpotlight => ResourceManager.GetString("NavSpotlight", resourceCulture);
++
++        internal static string NavAbout => ResourceManager.GetString("NavAbout", resourceCulture);
++
++        internal static string GroupsReadOnlyHint => ResourceManager.GetString("GroupsReadOnlyHint", resourceCulture);
++
++        internal static string GroupsEditButton => ResourceManager.GetString("GroupsEditButton", resourceCulture);
++
++        internal static string GroupsClearButton => ResourceManager.GetString("GroupsClearButton", resourceCulture);
++
++        internal static string GroupsNewButton => ResourceManager.GetString("GroupsNewButton", resourceCulture);
++
++        internal static string GroupsOpenFileButton => ResourceManager.GetString("GroupsOpenFileButton", resourceCulture);
++
++        internal static string GroupsDialogTitle => ResourceManager.GetString("GroupsDialogTitle", resourceCulture);
++
++        internal static string GroupsAllConfigured => ResourceManager.GetString("GroupsAllConfigured", resourceCulture);
++
++        internal static string GroupConflictWarning => ResourceManager.GetString("GroupConflictWarning", resourceCulture);
++
++        internal static string GroupDescriptionNoHotkey => ResourceManager.GetString("GroupDescriptionNoHotkey", resourceCulture);
++
++        internal static string GroupDescription => ResourceManager.GetString("GroupDescription", resourceCulture);
++
++        internal static string ConfigWarningIntro => ResourceManager.GetString("ConfigWarningIntro", resourceCulture);
++
++        internal static string ConfigWarningOutro => ResourceManager.GetString("ConfigWarningOutro", resourceCulture);
++
++        internal static string SpotlightHotkeyHint => ResourceManager.GetString("SpotlightHotkeyHint", resourceCulture);
++
++        internal static string SpotlightNotSelected => ResourceManager.GetString("SpotlightNotSelected", resourceCulture);
++
++        internal static string SpotlightFullWindow => ResourceManager.GetString("SpotlightFullWindow", resourceCulture);
+     }
+ }
+diff --git a/src/EveO.Presentation/Properties/Resources.pt-BR.resx b/src/EveO.Presentation/Properties/Resources.pt-BR.resx
+new file mode 100644
+index 0000000..7512aa4
+--- /dev/null
++++ b/src/EveO.Presentation/Properties/Resources.pt-BR.resx
+@@ -0,0 +1,86 @@
++﻿<?xml version="1.0" encoding="utf-8"?>
++<root>
++  <resheader name="resmimetype">
++    <value>text/microsoft-resx</value>
++  </resheader>
++  <resheader name="version">
++    <value>2.0</value>
++  </resheader>
++  <resheader name="reader">
++    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <resheader name="writer">
++    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <data name="NavGeneral" xml:space="preserve">
++    <value>Geral</value>
++  </data>
++  <data name="NavThumbnail" xml:space="preserve">
++    <value>Miniatura</value>
++  </data>
++  <data name="NavZoom" xml:space="preserve">
++    <value>Zoom</value>
++  </data>
++  <data name="NavOverlay" xml:space="preserve">
++    <value>Sobreposição</value>
++  </data>
++  <data name="NavActiveClients" xml:space="preserve">
++    <value>Clientes ativos</value>
++  </data>
++  <data name="NavGroups" xml:space="preserve">
++    <value>Grupos</value>
++  </data>
++  <data name="NavSpotlight" xml:space="preserve">
++    <value>Destaque</value>
++  </data>
++  <data name="NavAbout" xml:space="preserve">
++    <value>Sobre</value>
++  </data>
++  <data name="GroupsReadOnlyHint" xml:space="preserve">
++    <value>Somente leitura</value>
++  </data>
++  <data name="GroupsEditButton" xml:space="preserve">
++    <value>Editar</value>
++  </data>
++  <data name="GroupsClearButton" xml:space="preserve">
++    <value>Limpar</value>
++  </data>
++  <data name="GroupsNewButton" xml:space="preserve">
++    <value>Novo</value>
++  </data>
++  <data name="GroupsOpenFileButton" xml:space="preserve">
++    <value>Arquivo…</value>
++  </data>
++  <data name="GroupsDialogTitle" xml:space="preserve">
++    <value>Grupos</value>
++  </data>
++  <data name="GroupsAllConfigured" xml:space="preserve">
++    <value>Os cinco grupos já estão configurados. Use Limpar para liberar um.</value>
++  </data>
++  <data name="GroupConflictWarning" xml:space="preserve">
++    <value>Atenção:
++
++</value>
++  </data>
++  <data name="GroupDescriptionNoHotkey" xml:space="preserve">
++    <value>grupo {0} — sem atalho</value>
++  </data>
++  <data name="GroupDescription" xml:space="preserve">
++    <value>grupo {0} — {1}  ⟲ {2}</value>
++  </data>
++  <data name="ConfigWarningIntro" xml:space="preserve">
++    <value>A configuração (EVE-O-Preview.json) foi ajustada ao abrir:</value>
++  </data>
++  <data name="ConfigWarningOutro" xml:space="preserve">
++    <value>Os valores fora da faixa foram corrigidos. O arquivo é regravado ao salvar.</value>
++  </data>
++  <data name="SpotlightHotkeyHint" xml:space="preserve">
++    <value>Arraste as bordas · Shift = livre · Shift+direito = recorte</value>
++  </data>
++  <data name="SpotlightNotSelected" xml:space="preserve">
++    <value>Não é um cliente em destaque</value>
++  </data>
++  <data name="SpotlightFullWindow" xml:space="preserve">
++    <value>Janela inteira</value>
++  </data>
++</root>
+diff --git a/src/EveO.Presentation/Properties/Resources.resx b/src/EveO.Presentation/Properties/Resources.resx
+index 29dcb1b..143c29c 100644
+--- a/src/EveO.Presentation/Properties/Resources.resx
++++ b/src/EveO.Presentation/Properties/Resources.resx
+@@ -117,4 +117,75 @@
+   <resheader name="writer">
+     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+   </resheader>
++  <data name="NavGeneral" xml:space="preserve">
++    <value>General</value>
++  </data>
++  <data name="NavThumbnail" xml:space="preserve">
++    <value>Thumbnail</value>
++  </data>
++  <data name="NavZoom" xml:space="preserve">
++    <value>Zoom</value>
++  </data>
++  <data name="NavOverlay" xml:space="preserve">
++    <value>Overlay</value>
++  </data>
++  <data name="NavActiveClients" xml:space="preserve">
++    <value>Active Clients</value>
++  </data>
++  <data name="NavGroups" xml:space="preserve">
++    <value>Groups</value>
++  </data>
++  <data name="NavSpotlight" xml:space="preserve">
++    <value>Spotlight</value>
++  </data>
++  <data name="NavAbout" xml:space="preserve">
++    <value>About</value>
++  </data>
++  <data name="GroupsReadOnlyHint" xml:space="preserve">
++    <value>Read-only</value>
++  </data>
++  <data name="GroupsEditButton" xml:space="preserve">
++    <value>Edit</value>
++  </data>
++  <data name="GroupsClearButton" xml:space="preserve">
++    <value>Clear</value>
++  </data>
++  <data name="GroupsNewButton" xml:space="preserve">
++    <value>New</value>
++  </data>
++  <data name="GroupsOpenFileButton" xml:space="preserve">
++    <value>File…</value>
++  </data>
++  <data name="GroupsDialogTitle" xml:space="preserve">
++    <value>Groups</value>
++  </data>
++  <data name="GroupsAllConfigured" xml:space="preserve">
++    <value>All five groups are configured. Use Clear to free one.</value>
++  </data>
++  <data name="GroupConflictWarning" xml:space="preserve">
++    <value>Warning:
++
++</value>
++  </data>
++  <data name="GroupDescriptionNoHotkey" xml:space="preserve">
++    <value>group {0} — no hotkey</value>
++  </data>
++  <data name="GroupDescription" xml:space="preserve">
++    <value>group {0} — {1}  ⟲ {2}</value>
++  </data>
++  <data name="ConfigWarningIntro" xml:space="preserve">
++    <value>The configuration (EVE-O-Preview.json) was adjusted on startup:</value>
++  </data>
++  <data name="ConfigWarningOutro" xml:space="preserve">
++    <value>Values outside the range were corrected. The file is rewritten when saving.</value>
++  </data>
++  <data name="SpotlightHotkeyHint" xml:space="preserve">
++    <value>Drag edges · Shift = free · Shift+right = crop</value>
++  </data>
++  <data name="SpotlightNotSelected" xml:space="preserve">
++    <value>Not a spotlight client</value>
++  </data>
++  <data name="SpotlightFullWindow" xml:space="preserve">
++    <value>Full window</value>
++  </data>
+ </root>
+\ No newline at end of file
+diff --git a/src/EveO.Presentation/View/Implementation/MainForm.Designer.cs b/src/EveO.Presentation/View/Implementation/MainForm.Designer.cs
+index d4e8fd9..cd68b92 100644
+--- a/src/EveO.Presentation/View/Implementation/MainForm.Designer.cs
++++ b/src/EveO.Presentation/View/Implementation/MainForm.Designer.cs
+@@ -1575,6 +1575,65 @@ namespace EveOPreview.View
+ 			TrayMenu.Name = "contextMenuStrip1";
+ 			TrayMenu.Size = new Size(154, 76);
+ 			// 
++			// Localização: os textos em inglês acima servem de padrão; o resx
++			// (e o .pt-BR.resx ao lado) sobrescreve conforme a cultura de UI.
++			// 
++			resources.ApplyResources(RestoreWindowMenuItem, "RestoreWindowMenuItem");
++			resources.ApplyResources(ExitMenuItem, "ExitMenuItem");
++			resources.ApplyResources(TitleMenuItem, "TitleMenuItem");
++			resources.ApplyResources(GeneralTabPage, "GeneralTabPage");
++			resources.ApplyResources(HideCaptionOnClientsCheckBox, "HideCaptionOnClientsCheckBox");
++			resources.ApplyResources(label4, "label4");
++			resources.ApplyResources(MinimizeInactiveClientsCheckBox, "MinimizeInactiveClientsCheckBox");
++			resources.ApplyResources(EnableClientLayoutTrackingCheckBox, "EnableClientLayoutTrackingCheckBox");
++			resources.ApplyResources(HideActiveClientThumbnailCheckBox, "HideActiveClientThumbnailCheckBox");
++			resources.ApplyResources(ShowThumbnailsAlwaysOnTopCheckBox, "ShowThumbnailsAlwaysOnTopCheckBox");
++			resources.ApplyResources(HideThumbnailsOnLostFocusCheckBox, "HideThumbnailsOnLostFocusCheckBox");
++			resources.ApplyResources(EnablePerClientThumbnailsLayoutsCheckBox, "EnablePerClientThumbnailsLayoutsCheckBox");
++			resources.ApplyResources(DarkThemeCheckBox, "DarkThemeCheckBox");
++			resources.ApplyResources(MinimizeToTrayCheckBox, "MinimizeToTrayCheckBox");
++			resources.ApplyResources(ThumbnailTabPage, "ThumbnailTabPage");
++			resources.ApplyResources(label1, "label1");
++			resources.ApplyResources(PreventPreviewsCheckBox, "PreventPreviewsCheckBox");
++			resources.ApplyResources(ThumbnailSnapToGridCheckBox, "ThumbnailSnapToGridCheckBox");
++			resources.ApplyResources(SnapYLabel, "SnapYLabel");
++			resources.ApplyResources(SnapXLabel, "SnapXLabel");
++			resources.ApplyResources(LockThumbnailLocationCheckbox, "LockThumbnailLocationCheckbox");
++			resources.ApplyResources(KeepAspectRatioCheckBox, "KeepAspectRatioCheckBox");
++			resources.ApplyResources(HeigthLabel, "HeigthLabel");
++			resources.ApplyResources(WidthLabel, "WidthLabel");
++			resources.ApplyResources(OpacityLabel, "OpacityLabel");
++			resources.ApplyResources(SpotlightOpacityLabel, "SpotlightOpacityLabel");
++			resources.ApplyResources(ZoomTabPage, "ZoomTabPage");
++			resources.ApplyResources(ZoomFactorLabel, "ZoomFactorLabel");
++			resources.ApplyResources(ZoomAnchorLabel, "ZoomAnchorLabel");
++			resources.ApplyResources(EnableThumbnailZoomCheckBox, "EnableThumbnailZoomCheckBox");
++			resources.ApplyResources(OverlayTabPage, "OverlayTabPage");
++			resources.ApplyResources(label5, "label5");
++			resources.ApplyResources(LabelOverlayLabelFont, "LabelOverlayLabelFont");
++			resources.ApplyResources(btnLabelFont, "btnLabelFont");
++			resources.ApplyResources(label3, "label3");
++			resources.ApplyResources(label2, "label2");
++			resources.ApplyResources(HighlightColorLabel, "HighlightColorLabel");
++			resources.ApplyResources(EnableActiveClientHighlightCheckBox, "EnableActiveClientHighlightCheckBox");
++			resources.ApplyResources(ShowThumbnailOverlaysCheckBox, "ShowThumbnailOverlaysCheckBox");
++			resources.ApplyResources(ShowThumbnailFramesCheckBox, "ShowThumbnailFramesCheckBox");
++			resources.ApplyResources(ClientsTabPage, "ClientsTabPage");
++			resources.ApplyResources(ClientLabelHintLabel, "ClientLabelHintLabel");
++			resources.ApplyResources(ThumbnailsListLabel, "ThumbnailsListLabel");
++			resources.ApplyResources(SpotlightTabPage, "SpotlightTabPage");
++			resources.ApplyResources(SpotlightListLabel, "SpotlightListLabel");
++			resources.ApplyResources(SpotlightRegionLabel, "SpotlightRegionLabel");
++			resources.ApplyResources(SpotlightRegionValueLabel, "SpotlightRegionValueLabel");
++			resources.ApplyResources(ClearSpotlightRegionButton, "ClearSpotlightRegionButton");
++			resources.ApplyResources(AboutTabPage, "AboutTabPage");
++			resources.ApplyResources(CreditMaintLabel, "CreditMaintLabel");
++			resources.ApplyResources(DocumentationLinkLabel, "DocumentationLinkLabel");
++			resources.ApplyResources(VersionLabel, "VersionLabel");
++			resources.ApplyResources(NameLabel, "NameLabel");
++			resources.ApplyResources(DocumentationLink, "DocumentationLink");
++			resources.ApplyResources(NotifyIcon, "NotifyIcon");
++			// 
+ 			// MainForm
+ 			// 
+ 			AutoScaleDimensions = new SizeF(7F, 15F);
+diff --git a/src/EveO.Presentation/View/Implementation/MainForm.cs b/src/EveO.Presentation/View/Implementation/MainForm.cs
+index 8c01af2..a9d33f5 100644
+--- a/src/EveO.Presentation/View/Implementation/MainForm.cs
++++ b/src/EveO.Presentation/View/Implementation/MainForm.cs
+@@ -32,7 +32,7 @@ namespace EveOPreview.View
+ 
+ 		public void ShowGroupMessage(string message)
+ 		{
+-			MessageBox.Show(message, "Grupos", MessageBoxButtons.OK, MessageBoxIcon.Information);
++			MessageBox.Show(message, Resources.GroupsDialogTitle, MessageBoxButtons.OK, MessageBoxIcon.Information);
+ 		}
+ 
+ 		/// <summary>
+@@ -100,7 +100,7 @@ namespace EveOPreview.View
+ 		{
+ 			if (grupo.ForwardHotkeys.Count == 0 && grupo.BackwardHotkeys.Count == 0)
+ 			{
+-				return "grupo " + grupo.Number + " — sem atalho";
++				return string.Format(Resources.GroupDescriptionNoHotkey, grupo.Number);
+ 			}
+ 
+ 			string avancar = grupo.ForwardHotkeys.Count == 0
+@@ -110,7 +110,7 @@ namespace EveOPreview.View
+ 				? "—"
+ 				: string.Join(" / ", grupo.BackwardHotkeys);
+ 
+-			return "grupo " + grupo.Number + " — " + avancar + "  ⟲ " + voltar;
++			return string.Format(Resources.GroupDescription, grupo.Number, avancar, voltar);
+ 		}
+ 
+ 		private void BuildCycleGroupsPanel()
+@@ -134,7 +134,7 @@ namespace EveOPreview.View
+ 			{
+ 				Dock = DockStyle.Top,
+ 				Height = 30,
+-				Text = "Somente leitura",
++				Text = Resources.GroupsReadOnlyHint,
+ 				TextAlign = ContentAlignment.MiddleLeft,
+ 				AutoEllipsis = true
+ 			};
+@@ -148,7 +148,7 @@ namespace EveOPreview.View
+ 
+ 			var editar = new System.Windows.Forms.Button
+ 			{
+-				Text = "Editar",
++				Text = Resources.GroupsEditButton,
+ 				Width = 70,
+ 				Dock = DockStyle.Right
+ 			};
+@@ -156,7 +156,7 @@ namespace EveOPreview.View
+ 
+ 			var limpar = new System.Windows.Forms.Button
+ 			{
+-				Text = "Limpar",
++				Text = Resources.GroupsClearButton,
+ 				Width = 70,
+ 				Dock = DockStyle.Right
+ 			};
+@@ -164,7 +164,7 @@ namespace EveOPreview.View
+ 
+ 			var novo = new System.Windows.Forms.Button
+ 			{
+-				Text = "Novo",
++				Text = Resources.GroupsNewButton,
+ 				Width = 60,
+ 				Dock = DockStyle.Right
+ 			};
+@@ -172,7 +172,7 @@ namespace EveOPreview.View
+ 
+ 			var abrirArquivo = new System.Windows.Forms.Button
+ 			{
+-				Text = "Arquivo…",
++				Text = Resources.GroupsOpenFileButton,
+ 				Width = 80,
+ 				Dock = DockStyle.Right
+ 			};
+@@ -232,14 +232,14 @@ namespace EveOPreview.View
+ 
+ 			var telas = new List<(string Titulo, string Glifo, Panel Conteudo)>
+ 			{
+-				("General", "\uE713", (Panel)this.ContentTabControl.TabPages[0].Controls[0]),
+-				("Thumbnail", "\uE890", (Panel)this.ContentTabControl.TabPages[1].Controls[0]),
+-				("Zoom", "\uE71E", (Panel)this.ContentTabControl.TabPages[2].Controls[0]),
+-				("Overlay", "\uE7C3", (Panel)this.ContentTabControl.TabPages[3].Controls[0]),
+-				("Active Clients", "\uE716", (Panel)this.ContentTabControl.TabPages[4].Controls[0]),
+-				("Grupos", "\uE8FD", this._groupsPanel),
+-				("Spotlight", "\uE706", (Panel)this.ContentTabControl.TabPages[5].Controls[0]),
+-				("About", "\uE946", (Panel)this.ContentTabControl.TabPages[6].Controls[0])
++				(Resources.NavGeneral, "\uE713", (Panel)this.ContentTabControl.TabPages[0].Controls[0]),
++				(Resources.NavThumbnail, "\uE890", (Panel)this.ContentTabControl.TabPages[1].Controls[0]),
++				(Resources.NavZoom, "\uE71E", (Panel)this.ContentTabControl.TabPages[2].Controls[0]),
++				(Resources.NavOverlay, "\uE7C3", (Panel)this.ContentTabControl.TabPages[3].Controls[0]),
++				(Resources.NavActiveClients, "\uE716", (Panel)this.ContentTabControl.TabPages[4].Controls[0]),
++				(Resources.NavGroups, "\uE8FD", this._groupsPanel),
++				(Resources.NavSpotlight, "\uE706", (Panel)this.ContentTabControl.TabPages[5].Controls[0]),
++				(Resources.NavAbout, "\uE946", (Panel)this.ContentTabControl.TabPages[6].Controls[0])
+ 			};
+ 
+ 			for (int indice = 0; indice < telas.Count; indice++)
+@@ -972,8 +972,8 @@ namespace EveOPreview.View
+ 			string hotkey = hotkeyInfo?.Replace("Control+", "Ctrl+") ?? string.Empty;
+ 
+ 			this.SpotlightHotkeyLabel.Text = string.IsNullOrEmpty(hotkey)
+-				? "Drag edges · Shift = free · Shift+right = crop"
+-				: $"{hotkey} · drag edges · Shift = free · Shift+right = crop";
++				? Resources.SpotlightHotkeyHint
++				: $"{hotkey} · {Resources.SpotlightHotkeyHint}";
+ 		}
+ 
+ 		public void SetSpotlightRegionInfo(string title, Rectangle region)
+@@ -1001,11 +1001,11 @@ namespace EveOPreview.View
+ 			}
+ 			else if (!isSpotlight)
+ 			{
+-				this.SpotlightRegionValueLabel.Text = "Not a spotlight client";
++				this.SpotlightRegionValueLabel.Text = Resources.SpotlightNotSelected;
+ 			}
+ 			else if (!hasRegion)
+ 			{
+-				this.SpotlightRegionValueLabel.Text = "Full window";
++				this.SpotlightRegionValueLabel.Text = Resources.SpotlightFullWindow;
+ 			}
+ 			else
+ 			{
+@@ -1032,10 +1032,10 @@ namespace EveOPreview.View
+ 		public void ShowConfigurationWarning(string details)
+ 		{
+ 			MessageBox.Show(
+-				"A configuração (EVE-O-Preview.json) foi ajustada ao abrir:"
++				Resources.ConfigWarningIntro
+ 				+ Environment.NewLine + Environment.NewLine + details
+ 				+ Environment.NewLine + Environment.NewLine
+-				+ "Os valores fora da faixa foram corrigidos. O arquivo é regravado ao salvar.",
++				+ Resources.ConfigWarningOutro,
+ 				"EVE-O Preview", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+ 		}
+ 
+diff --git a/src/EveO.Presentation/View/Implementation/MainForm.pt-BR.resx b/src/EveO.Presentation/View/Implementation/MainForm.pt-BR.resx
+new file mode 100644
+index 0000000..ed0cdf8
+--- /dev/null
++++ b/src/EveO.Presentation/View/Implementation/MainForm.pt-BR.resx
+@@ -0,0 +1,190 @@
++﻿<?xml version="1.0" encoding="utf-8"?>
++<root>
++  <resheader name="resmimetype">
++    <value>text/microsoft-resx</value>
++  </resheader>
++  <resheader name="version">
++    <value>2.0</value>
++  </resheader>
++  <resheader name="reader">
++    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <resheader name="writer">
++    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
++  </resheader>
++  <data name="RestoreWindowMenuItem.Text" xml:space="preserve">
++    <value>Restaurar</value>
++  </data>
++  <data name="ExitMenuItem.Text" xml:space="preserve">
++    <value>Sair</value>
++  </data>
++  <data name="TitleMenuItem.Text" xml:space="preserve">
++    <value>EVE-O-Preview</value>
++  </data>
++  <data name="GeneralTabPage.Text" xml:space="preserve">
++    <value>Geral</value>
++  </data>
++  <data name="HideCaptionOnClientsCheckBox.Text" xml:space="preserve">
++    <value>Ocultar barra de título dos clientes</value>
++  </data>
++  <data name="label4.Text" xml:space="preserve">
++    <value>Estilo de animação</value>
++  </data>
++  <data name="MinimizeInactiveClientsCheckBox.Text" xml:space="preserve">
++    <value>Minimizar clientes EVE inativos</value>
++  </data>
++  <data name="EnableClientLayoutTrackingCheckBox.Text" xml:space="preserve">
++    <value>Rastrear posição dos clientes</value>
++  </data>
++  <data name="HideActiveClientThumbnailCheckBox.Text" xml:space="preserve">
++    <value>Ocultar prévia do cliente EVE ativo</value>
++  </data>
++  <data name="ShowThumbnailsAlwaysOnTopCheckBox.Text" xml:space="preserve">
++    <value>Prévias sempre à frente</value>
++  </data>
++  <data name="HideThumbnailsOnLostFocusCheckBox.Text" xml:space="preserve">
++    <value>Ocultar prévias quando o cliente EVE não estiver ativo</value>
++  </data>
++  <data name="EnablePerClientThumbnailsLayoutsCheckBox.Text" xml:space="preserve">
++    <value>Layout exclusivo por cliente EVE</value>
++  </data>
++  <data name="DarkThemeCheckBox.Text" xml:space="preserve">
++    <value>Tema escuro</value>
++  </data>
++  <data name="MinimizeToTrayCheckBox.Text" xml:space="preserve">
++    <value>Minimizar para a bandeja do sistema</value>
++  </data>
++  <data name="ThumbnailTabPage.Text" xml:space="preserve">
++    <value>Miniatura</value>
++  </data>
++  <data name="label1.Text" xml:space="preserve">
++    <value>Cor</value>
++  </data>
++  <data name="PreventPreviewsCheckBox.Text" xml:space="preserve">
++    <value>Não exibir prévias</value>
++  </data>
++  <data name="ThumbnailSnapToGridCheckBox.Text" xml:space="preserve">
++    <value>Encaixar miniatura na grade</value>
++  </data>
++  <data name="SnapYLabel.Text" xml:space="preserve">
++    <value>Y</value>
++  </data>
++  <data name="SnapXLabel.Text" xml:space="preserve">
++    <value>Encaixe X</value>
++  </data>
++  <data name="LockThumbnailLocationCheckbox.Text" xml:space="preserve">
++    <value>Bloquear posição da miniatura</value>
++  </data>
++  <data name="KeepAspectRatioCheckBox.Text" xml:space="preserve">
++    <value>Manter proporção</value>
++  </data>
++  <data name="HeigthLabel.Text" xml:space="preserve">
++    <value>Altura da miniatura</value>
++  </data>
++  <data name="WidthLabel.Text" xml:space="preserve">
++    <value>Largura da miniatura</value>
++  </data>
++  <data name="OpacityLabel.Text" xml:space="preserve">
++    <value>Opacidade</value>
++  </data>
++  <data name="SpotlightOpacityLabel.Text" xml:space="preserve">
++    <value>Opacidade do destaque</value>
++  </data>
++  <data name="ZoomTabPage.Text" xml:space="preserve">
++    <value>Zoom</value>
++  </data>
++  <data name="ZoomFactorLabel.Text" xml:space="preserve">
++    <value>Fator de zoom</value>
++  </data>
++  <data name="ZoomAnchorLabel.Text" xml:space="preserve">
++    <value>Âncora</value>
++  </data>
++  <data name="EnableThumbnailZoomCheckBox.Text" xml:space="preserve">
++    <value>Zoom ao passar o mouse</value>
++  </data>
++  <data name="OverlayTabPage.Text" xml:space="preserve">
++    <value>Sobreposição</value>
++  </data>
++  <data name="label5.Text" xml:space="preserve">
++    <value>Posição do indicador de grupo de ciclo</value>
++  </data>
++  <data name="LabelOverlayLabelFont.Text" xml:space="preserve">
++    <value>Sobreposição</value>
++  </data>
++  <data name="btnLabelFont.Text" xml:space="preserve">
++    <value>Fonte do rótulo</value>
++  </data>
++  <data name="label3.Text" xml:space="preserve">
++    <value>Posição</value>
++  </data>
++  <data name="label2.Text" xml:space="preserve">
++    <value>Cor</value>
++  </data>
++  <data name="HighlightColorLabel.Text" xml:space="preserve">
++    <value>Cor</value>
++  </data>
++  <data name="EnableActiveClientHighlightCheckBox.Text" xml:space="preserve">
++    <value>Destacar cliente ativo</value>
++  </data>
++  <data name="ShowThumbnailOverlaysCheckBox.Text" xml:space="preserve">
++    <value>Mostrar sobreposição</value>
++  </data>
++  <data name="ShowThumbnailFramesCheckBox.Text" xml:space="preserve">
++    <value>Mostrar molduras</value>
++  </data>
++  <data name="ClientsTabPage.Text" xml:space="preserve">
++    <value>Clientes ativos</value>
++  </data>
++  <data name="ClientLabelHintLabel.Text" xml:space="preserve">
++    <value>Rótulo (8 caracteres, vazio = nome do cliente)</value>
++  </data>
++  <data name="ThumbnailsListLabel.Text" xml:space="preserve">
++    <value>Miniaturas (marque para ocultar)</value>
++  </data>
++  <data name="SpotlightTabPage.Text" xml:space="preserve">
++    <value>Destaque</value>
++  </data>
++  <data name="SpotlightListLabel.Text" xml:space="preserve">
++    <value>Clientes em destaque (marque para ampliar)</value>
++  </data>
++  <data name="SpotlightRegionLabel.Text" xml:space="preserve">
++    <value>Região de recorte:</value>
++  </data>
++  <data name="SpotlightRegionValueLabel.Text" xml:space="preserve">
++    <value>—</value>
++  </data>
++  <data name="ClearSpotlightRegionButton.Text" xml:space="preserve">
++    <value>Limpar recorte</value>
++  </data>
++  <data name="AboutTabPage.Text" xml:space="preserve">
++    <value>Sobre</value>
++  </data>
++  <data name="CreditMaintLabel.Text" xml:space="preserve">
++    <value>Crédito ao mantenedor anterior: Phrynohyas Tig-Rah</value>
++  </data>
++  <data name="DocumentationLinkLabel.Text" xml:space="preserve">
++    <value>Para mais informações, visite o tópico do fórum:</value>
++  </data>
++  <data name="VersionLabel.Text" xml:space="preserve">
++    <value>1.0.0</value>
++  </data>
++  <data name="NameLabel.Text" xml:space="preserve">
++    <value>EVE-O-Preview</value>
++  </data>
++  <data name="DocumentationLink.Text" xml:space="preserve">
++    <value>a ser definido pelo presenter a ser definido pelo presenter a ser definido pelo presenter</value>
++  </data>
++  <data name="NotifyIcon.Text" xml:space="preserve">
++    <value>EVE-O-Preview</value>
++  </data>
++  <data name="DescriptionLabel.Text" xml:space="preserve">
++    <value>Um alternador de tarefas avançado para clientes do EVE Online.
++
++O programa NÃO
++• modifica a interface do EVE Online
++• exibe a interface modificada do EVE Online
++• transmite eventos de teclado ou mouse
++• interage com o EVE Online exceto para;
++    - redimensioná-lo ou trazê-lo para a frente</value>
++  </data>
++</root>
+diff --git a/src/EveO.Presentation/View/Implementation/MainForm.resx b/src/EveO.Presentation/View/Implementation/MainForm.resx
+index 6f8b8b8..414a757 100644
+--- a/src/EveO.Presentation/View/Implementation/MainForm.resx
++++ b/src/EveO.Presentation/View/Implementation/MainForm.resx
+@@ -1323,4 +1323,169 @@ The program does NOT
+   <data name="IconUrns" type="System.Resources.ResXFileRef, System.Windows.Forms">
+     <value>..\..\Icons\EVE-O_urns.ico;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+   </data>
++  <data name="RestoreWindowMenuItem.Text" xml:space="preserve">
++    <value>Restore</value>
++  </data>
++  <data name="ExitMenuItem.Text" xml:space="preserve">
++    <value>Exit</value>
++  </data>
++  <data name="TitleMenuItem.Text" xml:space="preserve">
++    <value>EVE-O-Preview</value>
++  </data>
++  <data name="GeneralTabPage.Text" xml:space="preserve">
++    <value>General</value>
++  </data>
++  <data name="HideCaptionOnClientsCheckBox.Text" xml:space="preserve">
++    <value>Hide caption bar on clients</value>
++  </data>
++  <data name="label4.Text" xml:space="preserve">
++    <value>Animation Style</value>
++  </data>
++  <data name="MinimizeInactiveClientsCheckBox.Text" xml:space="preserve">
++    <value>Minimize inactive EVE clients</value>
++  </data>
++  <data name="EnableClientLayoutTrackingCheckBox.Text" xml:space="preserve">
++    <value>Track client locations</value>
++  </data>
++  <data name="HideActiveClientThumbnailCheckBox.Text" xml:space="preserve">
++    <value>Hide preview of active EVE client</value>
++  </data>
++  <data name="ShowThumbnailsAlwaysOnTopCheckBox.Text" xml:space="preserve">
++    <value>Previews always on top</value>
++  </data>
++  <data name="HideThumbnailsOnLostFocusCheckBox.Text" xml:space="preserve">
++    <value>Hide previews when EVE client is not active</value>
++  </data>
++  <data name="EnablePerClientThumbnailsLayoutsCheckBox.Text" xml:space="preserve">
++    <value>Unique layout for each EVE client</value>
++  </data>
++  <data name="DarkThemeCheckBox.Text" xml:space="preserve">
++    <value>Dark theme</value>
++  </data>
++  <data name="MinimizeToTrayCheckBox.Text" xml:space="preserve">
++    <value>Minimize to System Tray</value>
++  </data>
++  <data name="ThumbnailTabPage.Text" xml:space="preserve">
++    <value>Thumbnail</value>
++  </data>
++  <data name="label1.Text" xml:space="preserve">
++    <value>Color</value>
++  </data>
++  <data name="PreventPreviewsCheckBox.Text" xml:space="preserve">
++    <value>Do not display previews</value>
++  </data>
++  <data name="ThumbnailSnapToGridCheckBox.Text" xml:space="preserve">
++    <value>Thumbnail Snap to Grid</value>
++  </data>
++  <data name="SnapYLabel.Text" xml:space="preserve">
++    <value>Y</value>
++  </data>
++  <data name="SnapXLabel.Text" xml:space="preserve">
++    <value>Snap X</value>
++  </data>
++  <data name="LockThumbnailLocationCheckbox.Text" xml:space="preserve">
++    <value>Lock Thumbnail Location</value>
++  </data>
++  <data name="KeepAspectRatioCheckBox.Text" xml:space="preserve">
++    <value>Keep aspect ratio</value>
++  </data>
++  <data name="HeigthLabel.Text" xml:space="preserve">
++    <value>Thumbnail Height</value>
++  </data>
++  <data name="WidthLabel.Text" xml:space="preserve">
++    <value>Thumbnail Width</value>
++  </data>
++  <data name="OpacityLabel.Text" xml:space="preserve">
++    <value>Opacity</value>
++  </data>
++  <data name="SpotlightOpacityLabel.Text" xml:space="preserve">
++    <value>Spotlight opacity</value>
++  </data>
++  <data name="ZoomTabPage.Text" xml:space="preserve">
++    <value>Zoom</value>
++  </data>
++  <data name="ZoomFactorLabel.Text" xml:space="preserve">
++    <value>Zoom Factor</value>
++  </data>
++  <data name="ZoomAnchorLabel.Text" xml:space="preserve">
++    <value>Anchor</value>
++  </data>
++  <data name="EnableThumbnailZoomCheckBox.Text" xml:space="preserve">
++    <value>Zoom on hover</value>
++  </data>
++  <data name="OverlayTabPage.Text" xml:space="preserve">
++    <value>Overlay</value>
++  </data>
++  <data name="label5.Text" xml:space="preserve">
++    <value>Cycle Group Indicator Position</value>
++  </data>
++  <data name="LabelOverlayLabelFont.Text" xml:space="preserve">
++    <value>Overlay</value>
++  </data>
++  <data name="btnLabelFont.Text" xml:space="preserve">
++    <value>Label Font</value>
++  </data>
++  <data name="label3.Text" xml:space="preserve">
++    <value>Position</value>
++  </data>
++  <data name="label2.Text" xml:space="preserve">
++    <value>Color</value>
++  </data>
++  <data name="HighlightColorLabel.Text" xml:space="preserve">
++    <value>Color</value>
++  </data>
++  <data name="EnableActiveClientHighlightCheckBox.Text" xml:space="preserve">
++    <value>Highlight active client</value>
++  </data>
++  <data name="ShowThumbnailOverlaysCheckBox.Text" xml:space="preserve">
++    <value>Show overlay</value>
++  </data>
++  <data name="ShowThumbnailFramesCheckBox.Text" xml:space="preserve">
++    <value>Show frames</value>
++  </data>
++  <data name="ClientsTabPage.Text" xml:space="preserve">
++    <value>Active Clients</value>
++  </data>
++  <data name="ClientLabelHintLabel.Text" xml:space="preserve">
++    <value>Label (8 chars, empty = client name)</value>
++  </data>
++  <data name="ThumbnailsListLabel.Text" xml:space="preserve">
++    <value>Thumbnails (check to force hide)</value>
++  </data>
++  <data name="SpotlightTabPage.Text" xml:space="preserve">
++    <value>Spotlight</value>
++  </data>
++  <data name="SpotlightListLabel.Text" xml:space="preserve">
++    <value>Spotlight clients (check to show enlarged)</value>
++  </data>
++  <data name="SpotlightRegionLabel.Text" xml:space="preserve">
++    <value>Crop region:</value>
++  </data>
++  <data name="SpotlightRegionValueLabel.Text" xml:space="preserve">
++    <value>—</value>
++  </data>
++  <data name="ClearSpotlightRegionButton.Text" xml:space="preserve">
++    <value>Clear crop</value>
++  </data>
++  <data name="AboutTabPage.Text" xml:space="preserve">
++    <value>About</value>
++  </data>
++  <data name="CreditMaintLabel.Text" xml:space="preserve">
++    <value>Credit to previous maintainer: Phrynohyas Tig-Rah</value>
++  </data>
++  <data name="DocumentationLinkLabel.Text" xml:space="preserve">
++    <value>For more information visit the forum thread:</value>
++  </data>
++  <data name="VersionLabel.Text" xml:space="preserve">
++    <value>1.0.0</value>
++  </data>
++  <data name="NameLabel.Text" xml:space="preserve">
++    <value>EVE-O-Preview</value>
++  </data>
++  <data name="DocumentationLink.Text" xml:space="preserve">
++    <value>to be set from prresenter to be set from prresenter to be set from prresenter to be set from prresenter</value>
++  </data>
++  <data name="NotifyIcon.Text" xml:space="preserve">
++    <value>EVE-O-Preview</value>
++  </data>
+ </root>
+\ No newline at end of file
