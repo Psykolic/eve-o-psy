@@ -26,3 +26,6 @@ dist/
 
 # benchmarks
 BenchmarkDotNet.Artifacts/
+
+# artefatos de worktree do agent-hub (nunca commitar)
+.agent-task/
