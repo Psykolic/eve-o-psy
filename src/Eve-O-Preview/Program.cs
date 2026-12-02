@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using System.Windows.Forms;
 using EveOPreview.Configuration;
+using EveOPreview.Localization;
 using EveOPreview.Presenters;
 using EveOPreview.Services;
 using EveOPreview.View;
@@ -36,6 +37,10 @@ namespace EveOPreview
 
 			IApplicationController controller = CompositionRoot.Create();
 
+			// Antes de qualquer janela: o ResourceManager resolve pela CurrentUICulture
+			// no momento em que o formulário é construído.
+			Program.ApplyLanguage(controller);
+
 			Program.InitializeWinForms();
 
 			Application.SetCompatibleTextRenderingDefault(false);
@@ -64,6 +69,20 @@ namespace EveOPreview
 			{
 				Mutex token = new Mutex(true, Program.MUTEX_NAME, out var result);
 				return result ? token : null;
+			}
+		}
+
+		private static void ApplyLanguage(IApplicationController controller)
+		{
+			try
+			{
+				IConfigurationStorage storage = controller.Create<IConfigurationStorage>();
+				AppLanguage.Apply(AppLanguage.ReadFromConfigurationFile(storage.GetConfigurationFilePath()));
+			}
+			catch (Exception)
+			{
+				// Qualquer falha ao ler o idioma não impede o aplicativo de abrir.
+				AppLanguage.Apply(AppLanguage.English);
 			}
 		}
 

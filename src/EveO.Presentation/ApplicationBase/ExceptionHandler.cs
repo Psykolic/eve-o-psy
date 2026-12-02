@@ -10,6 +10,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
+using EveOPreview.Localization;
 using EveOPreview.Services;
 using EveOPreview.Services.Interop;
 
@@ -27,8 +28,6 @@ namespace EveOPreview
 		private const int EXCEPTION_DUMP_FILES_TO_KEEP = 5;
 		private const uint GR_GDIOBJECTS = 0;
 		private const uint GR_USEROBJECTS = 1;
-
-		private const string EXCEPTION_MESSAGE = "EVE-O-Preview has encountered a problem and needs to close. Additional information has been saved in the crash log file.";
 
 		private static readonly DateTime ProcessStartUtc = DateTime.UtcNow;
 
@@ -68,10 +67,10 @@ namespace EveOPreview
 
 			try
 			{
-				string message = ExceptionHandler.EXCEPTION_MESSAGE;
+				string message = AppStrings.ExceptionMessage;
 				if (!string.IsNullOrEmpty(logPath))
 				{
-					message += Environment.NewLine + Environment.NewLine + "Crash log: " + logPath;
+					message += Environment.NewLine + Environment.NewLine + AppStrings.CrashLogLabel + logPath;
 				}
 
 				MessageBox.Show(message, @"EVE-O-Preview", MessageBoxButtons.OK, MessageBoxIcon.Error);

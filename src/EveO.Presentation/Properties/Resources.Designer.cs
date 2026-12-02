@@ -59,5 +59,51 @@ namespace EveOPreview.Properties {
                 resourceCulture = value;
             }
         }
+
+        internal static string NavGeneral => ResourceManager.GetString("NavGeneral", resourceCulture);
+
+        internal static string NavThumbnail => ResourceManager.GetString("NavThumbnail", resourceCulture);
+
+        internal static string NavZoom => ResourceManager.GetString("NavZoom", resourceCulture);
+
+        internal static string NavOverlay => ResourceManager.GetString("NavOverlay", resourceCulture);
+
+        internal static string NavActiveClients => ResourceManager.GetString("NavActiveClients", resourceCulture);
+
+        internal static string NavGroups => ResourceManager.GetString("NavGroups", resourceCulture);
+
+        internal static string NavSpotlight => ResourceManager.GetString("NavSpotlight", resourceCulture);
+
+        internal static string NavAbout => ResourceManager.GetString("NavAbout", resourceCulture);
+
+        internal static string GroupsReadOnlyHint => ResourceManager.GetString("GroupsReadOnlyHint", resourceCulture);
+
+        internal static string GroupsEditButton => ResourceManager.GetString("GroupsEditButton", resourceCulture);
+
+        internal static string GroupsClearButton => ResourceManager.GetString("GroupsClearButton", resourceCulture);
+
+        internal static string GroupsNewButton => ResourceManager.GetString("GroupsNewButton", resourceCulture);
+
+        internal static string GroupsOpenFileButton => ResourceManager.GetString("GroupsOpenFileButton", resourceCulture);
+
+        internal static string GroupsDialogTitle => ResourceManager.GetString("GroupsDialogTitle", resourceCulture);
+
+        internal static string GroupsAllConfigured => ResourceManager.GetString("GroupsAllConfigured", resourceCulture);
+
+        internal static string GroupConflictWarning => ResourceManager.GetString("GroupConflictWarning", resourceCulture);
+
+        internal static string GroupDescriptionNoHotkey => ResourceManager.GetString("GroupDescriptionNoHotkey", resourceCulture);
+
+        internal static string GroupDescription => ResourceManager.GetString("GroupDescription", resourceCulture);
+
+        internal static string ConfigWarningIntro => ResourceManager.GetString("ConfigWarningIntro", resourceCulture);
+
+        internal static string ConfigWarningOutro => ResourceManager.GetString("ConfigWarningOutro", resourceCulture);
+
+        internal static string SpotlightHotkeyHint => ResourceManager.GetString("SpotlightHotkeyHint", resourceCulture);
+
+        internal static string SpotlightNotSelected => ResourceManager.GetString("SpotlightNotSelected", resourceCulture);
+
+        internal static string SpotlightFullWindow => ResourceManager.GetString("SpotlightFullWindow", resourceCulture);
     }
 }

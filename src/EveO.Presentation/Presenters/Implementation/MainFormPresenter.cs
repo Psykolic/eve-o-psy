@@ -7,6 +7,7 @@ using System.Linq;
 using EveOPreview.Configuration;
 using EveOPreview.Services;
 using EveOPreview.Mediator.Messages;
+using EveOPreview.Properties;
 using EveOPreview.View;
 using MediatR;
 
@@ -286,7 +287,7 @@ namespace EveOPreview.Presenters
 
 				if (conflitos.Count > 0)
 				{
-					this.View.ShowGroupMessage("Atenção:\n\n" + string.Join("\n", conflitos));
+					this.View.ShowGroupMessage(Resources.GroupConflictWarning + string.Join("\n", conflitos));
 				}
 
 				CycleGroupEditor.SetGroup(this._configuration, numero,
@@ -318,7 +319,7 @@ namespace EveOPreview.Presenters
 
 			if (livre == null)
 			{
-				this.View.ShowGroupMessage("Os cinco grupos já estão configurados. Use Limpar para liberar um.");
+				this.View.ShowGroupMessage(Resources.GroupsAllConfigured);
 				return;
 			}
 

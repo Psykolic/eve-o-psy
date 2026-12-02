@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="RestoreWindowMenuItem.Text" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="ExitMenuItem.Text" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="TitleMenuItem.Text" xml:space="preserve">
+    <value>EVE-O-Preview</value>
+  </data>
+  <data name="GeneralTabPage.Text" xml:space="preserve">
+    <value>Geral</value>
+  </data>
+  <data name="HideCaptionOnClientsCheckBox.Text" xml:space="preserve">
+    <value>Ocultar barra de título dos clientes</value>
+  </data>
+  <data name="label4.Text" xml:space="preserve">
+    <value>Estilo de animação</value>
+  </data>
+  <data name="MinimizeInactiveClientsCheckBox.Text" xml:space="preserve">
+    <value>Minimizar clientes EVE inativos</value>
+  </data>
+  <data name="EnableClientLayoutTrackingCheckBox.Text" xml:space="preserve">
+    <value>Rastrear posição dos clientes</value>
+  </data>
+  <data name="HideActiveClientThumbnailCheckBox.Text" xml:space="preserve">
+    <value>Ocultar prévia do cliente EVE ativo</value>
+  </data>
+  <data name="ShowThumbnailsAlwaysOnTopCheckBox.Text" xml:space="preserve">
+    <value>Prévias sempre à frente</value>
+  </data>
+  <data name="HideThumbnailsOnLostFocusCheckBox.Text" xml:space="preserve">
+    <value>Ocultar prévias quando o cliente EVE não estiver ativo</value>
+  </data>
+  <data name="EnablePerClientThumbnailsLayoutsCheckBox.Text" xml:space="preserve">
+    <value>Layout exclusivo por cliente EVE</value>
+  </data>
+  <data name="DarkThemeCheckBox.Text" xml:space="preserve">
+    <value>Tema escuro</value>
+  </data>
+  <data name="MinimizeToTrayCheckBox.Text" xml:space="preserve">
+    <value>Minimizar para a bandeja do sistema</value>
+  </data>
+  <data name="ThumbnailTabPage.Text" xml:space="preserve">
+    <value>Miniatura</value>
+  </data>
+  <data name="label1.Text" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="PreventPreviewsCheckBox.Text" xml:space="preserve">
+    <value>Não exibir prévias</value>
+  </data>
+  <data name="ThumbnailSnapToGridCheckBox.Text" xml:space="preserve">
+    <value>Encaixar miniatura na grade</value>
+  </data>
+  <data name="SnapYLabel.Text" xml:space="preserve">
+    <value>Y</value>
+  </data>
+  <data name="SnapXLabel.Text" xml:space="preserve">
+    <value>Encaixe X</value>
+  </data>
+  <data name="LockThumbnailLocationCheckbox.Text" xml:space="preserve">
+    <value>Bloquear posição da miniatura</value>
+  </data>
+  <data name="KeepAspectRatioCheckBox.Text" xml:space="preserve">
+    <value>Manter proporção</value>
+  </data>
+  <data name="HeigthLabel.Text" xml:space="preserve">
+    <value>Altura da miniatura</value>
+  </data>
+  <data name="WidthLabel.Text" xml:space="preserve">
+    <value>Largura da miniatura</value>
+  </data>
+  <data name="OpacityLabel.Text" xml:space="preserve">
+    <value>Opacidade</value>
+  </data>
+  <data name="SpotlightOpacityLabel.Text" xml:space="preserve">
+    <value>Opacidade do destaque</value>
+  </data>
+  <data name="ZoomTabPage.Text" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="ZoomFactorLabel.Text" xml:space="preserve">
+    <value>Fator de zoom</value>
+  </data>
+  <data name="ZoomAnchorLabel.Text" xml:space="preserve">
+    <value>Âncora</value>
+  </data>
+  <data name="EnableThumbnailZoomCheckBox.Text" xml:space="preserve">
+    <value>Zoom ao passar o mouse</value>
+  </data>
+  <data name="OverlayTabPage.Text" xml:space="preserve">
+    <value>Sobreposição</value>
+  </data>
+  <data name="label5.Text" xml:space="preserve">
+    <value>Posição do indicador de grupo de ciclo</value>
+  </data>
+  <data name="LabelOverlayLabelFont.Text" xml:space="preserve">
+    <value>Sobreposição</value>
+  </data>
+  <data name="btnLabelFont.Text" xml:space="preserve">
+    <value>Fonte do rótulo</value>
+  </data>
+  <data name="label3.Text" xml:space="preserve">
+    <value>Posição</value>
+  </data>
+  <data name="label2.Text" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="HighlightColorLabel.Text" xml:space="preserve">
+    <value>Cor</value>
+  </data>
+  <data name="EnableActiveClientHighlightCheckBox.Text" xml:space="preserve">
+    <value>Destacar cliente ativo</value>
+  </data>
+  <data name="ShowThumbnailOverlaysCheckBox.Text" xml:space="preserve">
+    <value>Mostrar sobreposição</value>
+  </data>
+  <data name="ShowThumbnailFramesCheckBox.Text" xml:space="preserve">
+    <value>Mostrar molduras</value>
+  </data>
+  <data name="ClientsTabPage.Text" xml:space="preserve">
+    <value>Clientes ativos</value>
+  </data>
+  <data name="ClientLabelHintLabel.Text" xml:space="preserve">
+    <value>Rótulo (8 caracteres, vazio = nome do cliente)</value>
+  </data>
+  <data name="ThumbnailsListLabel.Text" xml:space="preserve">
+    <value>Miniaturas (marque para ocultar)</value>
+  </data>
+  <data name="SpotlightTabPage.Text" xml:space="preserve">
+    <value>Destaque</value>
+  </data>
+  <data name="SpotlightListLabel.Text" xml:space="preserve">
+    <value>Clientes em destaque (marque para ampliar)</value>
+  </data>
+  <data name="SpotlightRegionLabel.Text" xml:space="preserve">
+    <value>Região de recorte:</value>
+  </data>
+  <data name="SpotlightRegionValueLabel.Text" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="ClearSpotlightRegionButton.Text" xml:space="preserve">
+    <value>Limpar recorte</value>
+  </data>
+  <data name="AboutTabPage.Text" xml:space="preserve">
+    <value>Sobre</value>
+  </data>
+  <data name="CreditMaintLabel.Text" xml:space="preserve">
+    <value>Crédito ao mantenedor anterior: Phrynohyas Tig-Rah</value>
+  </data>
+  <data name="DocumentationLinkLabel.Text" xml:space="preserve">
+    <value>Para mais informações, visite o tópico do fórum:</value>
+  </data>
+  <data name="VersionLabel.Text" xml:space="preserve">
+    <value>1.0.0</value>
+  </data>
+  <data name="NameLabel.Text" xml:space="preserve">
+    <value>EVE-O-Preview</value>
+  </data>
+  <data name="DocumentationLink.Text" xml:space="preserve">
+    <value>a ser definido pelo presenter a ser definido pelo presenter a ser definido pelo presenter</value>
+  </data>
+  <data name="NotifyIcon.Text" xml:space="preserve">
+    <value>EVE-O-Preview</value>
+  </data>
+  <data name="DescriptionLabel.Text" xml:space="preserve">
+    <value>Um alternador de tarefas avançado para clientes do EVE Online.
+
+O programa NÃO
+• modifica a interface do EVE Online
+• exibe a interface modificada do EVE Online
+• transmite eventos de teclado ou mouse
+• interage com o EVE Online exceto para;
+    - redimensioná-lo ou trazê-lo para a frente</value>
+  </data>
+</root>
