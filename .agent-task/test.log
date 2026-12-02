@@ -1,27 +1,51 @@
 == restore ==
   Determining projects to restore...
-/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EVE-O-Preview.sln]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EVE-O-Preview.sln]
   All projects are up-to-date for restore.
 == build (Release) ==
-/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved.
-  Eve-O-Mock -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/Eve-O-Mock/bin/Release/net8.0-windows/ExeFile.dll
-  EveO.Core -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Core/bin/Release/net8.0/EveO.Core.dll
-  EveO.Core.Tests -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Core.Tests/bin/Release/net8.0/EveO.Core.Tests.dll
-  EveO.Infrastructure -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Infrastructure/bin/Release/net8.0-windows8.0/EveO.Infrastructure.dll
-  EveO.Presentation -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Presentation/bin/Release/net8.0-windows8.0/EveO.Presentation.dll
-  Eve-O-Preview -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/bin/net8.0-windows8.0/EVE-O-Preview.dll
-  EveO.Tests -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Tests/bin/Release/net8.0-windows8.0/EveO.Tests.dll
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved.
+  Eve-O-Mock -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/Eve-O-Mock/bin/Release/net8.0-windows/ExeFile.dll
+  EveO.Core -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core/bin/Release/net8.0/EveO.Core.dll
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/Services/Implementation/WindowManager.cs(22,18): warning CS0169: The field 'WindowManager._bashLocation' is never used [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/EveO.Infrastructure.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/Services/Implementation/WindowManager.cs(23,18): warning CS0169: The field 'WindowManager._wmctrlLocation' is never used [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/EveO.Infrastructure.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/Services/Implementation/WindowManager.cs(21,25): warning CS0169: The field 'WindowManager._enableWineCompatabilityMode' is never used [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/EveO.Infrastructure.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/Diagnostics/EveOMetricsTests.cs(6,7): warning CS0105: The using directive for 'System' appeared previously in this namespace [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/EveO.Core.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/Diagnostics/MetricsSnapshotWriterTests.cs(3,7): warning CS0105: The using directive for 'System' appeared previously in this namespace [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/EveO.Core.Tests.csproj]
+  EveO.Infrastructure -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/bin/Release/net8.0-windows8.0/EveO.Infrastructure.dll
+  EveO.Core.Tests -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/bin/Release/net8.0/EveO.Core.Tests.dll
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Presentation/Services/Implementation/ThumbnailManager.cs(855,7): warning CS4014: Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Presentation/EveO.Presentation.csproj]
+  EveO.Presentation -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Presentation/bin/Release/net8.0-windows8.0/EveO.Presentation.dll
+  Eve-O-Preview -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/bin/net8.0-windows8.0/EVE-O-Preview.dll
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(64,22): warning CS8600: Converting null literal or possible null value to non-nullable type. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(65,52): warning CS8602: Dereference of a possibly null reference. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(65,16): warning CS8600: Converting null literal or possible null value to non-nullable type. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(66,4): warning CS8602: Dereference of a possibly null reference. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(69,24): warning CS8600: Converting null literal or possible null value to non-nullable type. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(70,4): warning CS8602: Dereference of a possibly null reference. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+  EveO.Tests -> /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/bin/Release/net8.0-windows8.0/EveO.Tests.dll
 
 Build succeeded.
 
-/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved.
-    1 Warning(s)
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj : warning NU1603: EveO.Tests depends on System.IO.Abstractions (>= 17.0.0) but System.IO.Abstractions 17.0.0 was not found. An approximate best match of System.IO.Abstractions 17.0.1 was resolved.
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/Services/Implementation/WindowManager.cs(22,18): warning CS0169: The field 'WindowManager._bashLocation' is never used [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/EveO.Infrastructure.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/Services/Implementation/WindowManager.cs(23,18): warning CS0169: The field 'WindowManager._wmctrlLocation' is never used [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/EveO.Infrastructure.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/Services/Implementation/WindowManager.cs(21,25): warning CS0169: The field 'WindowManager._enableWineCompatabilityMode' is never used [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Infrastructure/EveO.Infrastructure.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/Diagnostics/EveOMetricsTests.cs(6,7): warning CS0105: The using directive for 'System' appeared previously in this namespace [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/EveO.Core.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/Diagnostics/MetricsSnapshotWriterTests.cs(3,7): warning CS0105: The using directive for 'System' appeared previously in this namespace [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/EveO.Core.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Presentation/Services/Implementation/ThumbnailManager.cs(855,7): warning CS4014: Because this call is not awaited, execution of the current method continues before the call is completed. Consider applying the 'await' operator to the result of the call. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Presentation/EveO.Presentation.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(64,22): warning CS8600: Converting null literal or possible null value to non-nullable type. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(65,52): warning CS8602: Dereference of a possibly null reference. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(65,16): warning CS8600: Converting null literal or possible null value to non-nullable type. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(66,4): warning CS8602: Dereference of a possibly null reference. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(69,24): warning CS8600: Converting null literal or possible null value to non-nullable type. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/Services/ThumbnailManagerSpotlightResizeTests.cs(70,4): warning CS8602: Dereference of a possibly null reference. [/home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Tests/EveO.Tests.csproj]
+    13 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.02
+Time Elapsed 00:00:03.27
 == testes de nucleo (net8.0, sem WinForms) ==
-Test run for /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2/src/EveO.Core.Tests/bin/Release/net8.0/EveO.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+Test run for /home/asdrubous/agent-hub/work/eve-o-psy/eve-o-psy-20261202-ptbr-2b/src/EveO.Core.Tests/bin/Release/net8.0/EveO.Core.Tests.dll (.NETCoreApp,Version=v8.0)
 A total of 1 test files matched the specified pattern.
 
-Passed!  - Failed:     0, Passed:   209, Skipped:     0, Total:   209, Duration: 833 ms - EveO.Core.Tests.dll (net8.0)
+Passed!  - Failed:     0, Passed:   209, Skipped:     0, Total:   209, Duration: 854 ms - EveO.Core.Tests.dll (net8.0)
 == gate ok ==

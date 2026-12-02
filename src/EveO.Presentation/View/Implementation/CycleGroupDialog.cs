@@ -73,8 +73,8 @@ namespace EveOPreview.View
 			};
 			this.Controls.Add(this._clientsList);
 
-			var up = new Button { Text = "▲", Left = 350, Top = y, Width = 50, Height = 30 };
-			var down = new Button { Text = "▼", Left = 350, Top = y + 36, Width = 50, Height = 30 };
+			var up = new Button { Text = Resources.CycleGroupMoveUpButton, Left = 350, Top = y, Width = 50, Height = 30 };
+			var down = new Button { Text = Resources.CycleGroupMoveDownButton, Left = 350, Top = y + 36, Width = 50, Height = 30 };
 			up.Click += delegate { this.MoveSelected(-1); };
 			down.Click += delegate { this.MoveSelected(1); };
 			this.Controls.Add(up);
@@ -93,7 +93,7 @@ namespace EveOPreview.View
 			this.Controls.Add(this._extraLabel);
 			y += 36;
 
-			var ok = new Button { Text = "OK", Left = 236, Top = y, Width = 80, DialogResult = DialogResult.OK };
+			var ok = new Button { Text = Resources.CycleGroupOkButton, Left = 236, Top = y, Width = 80, DialogResult = DialogResult.OK };
 			var cancel = new Button { Text = Resources.CycleGroupCancelButton, Left = 322, Top = y, Width = 80, DialogResult = DialogResult.Cancel };
 			this.Controls.Add(ok);
 			this.Controls.Add(cancel);

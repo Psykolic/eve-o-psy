@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using EveOPreview.Configuration;
+using EveOPreview.Properties;
 using EveOPreview.Services;
 using EveOPreview.Services.Interop;
 using EveOPreview.UI.Hotkeys;
@@ -101,6 +102,9 @@ namespace EveOPreview.View
 			this._opacity = 0.1;
 
 			InitializeComponent();
+
+			// Título padrão da janela; o presenter troca pelo título do cliente.
+			this.Text = Resources.ThumbnailDefaultTitle;
 
 			this._overlay = new ThumbnailOverlay(this,
 				this.MouseEnter_Handler,

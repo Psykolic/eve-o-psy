@@ -113,4 +113,22 @@
   <data name="CycleGroupCancelButton" xml:space="preserve">
     <value>Cancelar</value>
   </data>
+  <data name="CycleGroupOkButton" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="CycleGroupMoveUpButton" xml:space="preserve">
+    <value>▲</value>
+  </data>
+  <data name="CycleGroupMoveDownButton" xml:space="preserve">
+    <value>▼</value>
+  </data>
+  <data name="ThumbnailDefaultTitle" xml:space="preserve">
+    <value>Prévia</value>
+  </data>
+  <data name="ThumbnailOverlayTitle" xml:space="preserve">
+    <value>Sobreposição da prévia</value>
+  </data>
+  <data name="ThumbnailOverlayPlaceholder" xml:space="preserve">
+    <value>...</value>
+  </data>
 </root>

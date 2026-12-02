@@ -1,10 +1,10 @@
-# Localizacao pt-BR T2: settings do MainForm + toggle de idioma + dialogos restantes + thumbnails
+# pt-BR T2b: thumbnails + varredura de literais + CycleGroupDialog
 
 - projeto: `eve-o-psy`
 - classe: `normal`
-- id: `eve-o-psy-20261202-ptbr-2`
+- id: `eve-o-psy-20261202-ptbr-2b`
 - referência: `—`
 
 ## Descrição
 
-Continuacao da T1 (b83cae5). Plano e aceite em refs/agent/eve-o-psy-20261202-ptbr-2/plan (fetch via bin/handoff). Reusar a infra de localizacao existente; nao refazer. Toggle de idioma no grupo General avisando que aplica no proximo inicio.
+Fechamento do escopo da T2 (revisao do cockpit). Plano e aceite em refs/agent/eve-o-psy-20261202-ptbr-2b/plan. Reusar a infra de T1/T2; nenhuma infra nova. Labels por cliente intocados.
