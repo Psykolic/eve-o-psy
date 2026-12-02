@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using EveOPreview.Configuration;
+using EveOPreview.Localization;
 using EveOPreview.Services;
 using EveOPreview.Mediator.Messages;
 using EveOPreview.Properties;
@@ -175,6 +176,7 @@ namespace EveOPreview.Presenters
 
 			this.View.MinimizeToTray = this._configuration.MinimizeToTray;
 			this.View.DarkTheme = this._configuration.DarkTheme;
+			this.View.Language = this._configuration.Language;
 
 			this.View.ThumbnailOpacity = this._configuration.ThumbnailOpacity;
 			this.View.SpotlightOpacity = this._configuration.SpotlightOpacity;
@@ -350,6 +352,9 @@ namespace EveOPreview.Presenters
 		{
 			this._configuration.MinimizeToTray = this.View.MinimizeToTray;
 			this._configuration.DarkTheme = this.View.DarkTheme;
+			// Só grava o idioma: aplicá-lo agora deixaria a janela pela metade em
+			// português. O valor vale no próximo início.
+			this._configuration.Language = AppLanguage.Normalize(this.View.Language);
 
 			this._configuration.ThumbnailOpacity = (float)this.View.ThumbnailOpacity;
 			this._configuration.SpotlightOpacity = (float)this.View.SpotlightOpacity;

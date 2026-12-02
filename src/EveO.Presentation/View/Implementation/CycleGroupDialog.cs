@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using EveOPreview.Configuration;
+using EveOPreview.Properties;
 using EveOPreview.UI.Hotkeys;
 
 namespace EveOPreview.View
@@ -28,7 +29,7 @@ namespace EveOPreview.View
 		{
 			this._model = model;
 
-			this.Text = "Grupo " + model.Number;
+			this.Text = string.Format(Resources.CycleGroupDialogTitle, model.Number);
 			this.FormBorderStyle = FormBorderStyle.FixedDialog;
 			this.StartPosition = FormStartPosition.CenterParent;
 			this.MaximizeBox = false;
@@ -53,13 +54,13 @@ namespace EveOPreview.View
 		{
 			int y = 12;
 
-			this.AddLabel("Avançar (uma tecla):", ref y);
+			this.AddLabel(Resources.CycleGroupForwardLabel, ref y);
 			this._forwardBox = this.AddHotkeyBox(ref y);
 
-			this.AddLabel("Retroceder (uma tecla):", ref y);
+			this.AddLabel(Resources.CycleGroupBackwardLabel, ref y);
 			this._backwardBox = this.AddHotkeyBox(ref y);
 
-			this.AddLabel("Clientes (● = aberto agora; marque e use ▲▼ para ordenar):", ref y);
+			this.AddLabel(Resources.CycleGroupClientsLabel, ref y);
 
 			this._clientsList = new CheckedListBox
 			{
@@ -93,7 +94,7 @@ namespace EveOPreview.View
 			y += 36;
 
 			var ok = new Button { Text = "OK", Left = 236, Top = y, Width = 80, DialogResult = DialogResult.OK };
-			var cancel = new Button { Text = "Cancelar", Left = 322, Top = y, Width = 80, DialogResult = DialogResult.Cancel };
+			var cancel = new Button { Text = Resources.CycleGroupCancelButton, Left = 322, Top = y, Width = 80, DialogResult = DialogResult.Cancel };
 			this.Controls.Add(ok);
 			this.Controls.Add(cancel);
 			this.AcceptButton = ok;
@@ -185,7 +186,7 @@ namespace EveOPreview.View
 			var extras = this._model.ExtraForward.Concat(this._model.ExtraBackward).ToList();
 			if (extras.Count > 0)
 			{
-				this._extraLabel.Text = "Também mantém: " + string.Join(", ", extras);
+				this._extraLabel.Text = string.Format(Resources.CycleGroupExtrasLabel, string.Join(", ", extras));
 			}
 		}
 

@@ -1488,4 +1488,10 @@ The program does NOT
   <data name="NotifyIcon.Text" xml:space="preserve">
     <value>EVE-O-Preview</value>
   </data>
+  <data name="LanguageLabel.Text" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="LanguageRestartHintLabel.Text" xml:space="preserve">
+    <value>Restart to apply</value>
+  </data>
 </root>

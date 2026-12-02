@@ -74,6 +74,43 @@ public sealed class LanguageTests : IDisposable
     }
 
     [Fact]
+    public void IdiomaSelecionavel_PersisteIdaEVoltaSemPerderOutrosCampos()
+    {
+        var config = new ThumbnailConfiguration
+        {
+            Language = AppLanguage.English,
+            MinimizeToTray = true,
+            ThumbnailZoomFactor = 3
+        };
+
+        CreateStorage(config).Save();
+
+        var english = new ThumbnailConfiguration();
+        CreateStorage(english).Load();
+        Assert.Equal(AppLanguage.English, english.Language);
+
+        // en-US -> pt-BR
+        english.Language = AppLanguage.BrazilianPortuguese;
+        CreateStorage(english).Save();
+
+        var portuguese = new ThumbnailConfiguration();
+        CreateStorage(portuguese).Load();
+        Assert.Equal(AppLanguage.BrazilianPortuguese, portuguese.Language);
+        Assert.True(portuguese.MinimizeToTray);
+        Assert.Equal(3, portuguese.ThumbnailZoomFactor);
+
+        // pt-BR -> en-US: os demais campos continuam intactos.
+        portuguese.Language = AppLanguage.English;
+        CreateStorage(portuguese).Save();
+
+        var englishAgain = new ThumbnailConfiguration();
+        CreateStorage(englishAgain).Load();
+        Assert.Equal(AppLanguage.English, englishAgain.Language);
+        Assert.True(englishAgain.MinimizeToTray);
+        Assert.Equal(3, englishAgain.ThumbnailZoomFactor);
+    }
+
+    [Fact]
     public void IdiomaInvalido_CarregaEmInglesSemExcecao()
     {
         File.WriteAllText(_appConfig.ConfigFileName, "{ \"Language\": \"klingon\" }");
