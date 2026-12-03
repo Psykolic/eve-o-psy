@@ -26,6 +26,9 @@ namespace EveOPreview.Presenters
 		private readonly IConfigurationStorage _configurationStorage;
 		private readonly IDictionary<string, IThumbnailDescription> _descriptionsCache;
 		private bool _suppressSizeNotifications;
+		// Nao salva antes da 1a carga: a view pode estar pela metade e o save
+		// gravaria defaults do Designer por cima do JSON do usuario (reset 8.3.12).
+		private bool _settingsLoaded;
 
 		private bool _exitApplication;
 		private bool _closeInProgress;
@@ -219,6 +222,7 @@ namespace EveOPreview.Presenters
 
 
 			this.View.IconName = this._configuration.IconName;
+			this._settingsLoaded = true;
 		}
 
 		/// <summary>
@@ -350,6 +354,10 @@ namespace EveOPreview.Presenters
 
 		private async void SaveApplicationSettings()
 		{
+			if (!this._settingsLoaded)
+			{
+				return;
+			}
 			this._configuration.MinimizeToTray = this.View.MinimizeToTray;
 			this._configuration.DarkTheme = this.View.DarkTheme;
 			// Só grava o idioma: aplicá-lo agora deixaria a janela pela metade em

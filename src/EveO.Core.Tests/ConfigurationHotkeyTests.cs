@@ -1,4 +1,4 @@
-// Testes de núcleo (rodam no Linux) para o tipo neutro de hotkey e para a configuração
+﻿// Testes de núcleo (rodam no Linux) para o tipo neutro de hotkey e para a configuração
 // movida do executável para o EveO.Core (issue #162).
 using System.Drawing;
 using EveOPreview.Configuration;
@@ -67,7 +67,8 @@ namespace EveO.Core.Tests
 			config.CycleGroup1BackwardHotkeys.Should().Contain("F13");
 			config.ToggleSpotlightHotkeys.Should().Contain("Control+F12");
 			config.MinimizeAllClientsHotkeys.Should().Contain("Control+F22");
-			config.ThumbnailSize.Should().Be(new Size(384, 216));
+			// Default novo (padrao do dono): miniatura pequena 50x28.
+			config.ThumbnailSize.Should().Be(new Size(50, 28));
 			config.ThumbnailMinimumSize.Should().Be(new Size(32, 18));
 		}
 

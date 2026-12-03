@@ -1,4 +1,4 @@
-// <auto_generate>
+﻿// <auto_generate>
 // Tests for ThumbnailConfiguration functionality
 // </auto_generate>
 using System;
@@ -22,7 +22,8 @@ namespace EveO.Tests.Configuration
             config.ConfigVersion.Should().Be(ThumbnailConfiguration.CURRENT_CONFIG_VERSION);
             config.CycleGroup1ForwardHotkeys.Should().Contain("F14");
             config.CycleGroup1ClientsOrder.Should().ContainKey("EVE - Example DPS Toon 1");
-            config.ThumbnailSize.Should().Be(new Size(384, 216));
+            // Default novo (padrao do dono): miniatura pequena 50x28.
+            config.ThumbnailSize.Should().Be(new Size(50, 28));
             config.ThumbnailMinimumSize.Should().Be(new Size(32, 18));
         }
 

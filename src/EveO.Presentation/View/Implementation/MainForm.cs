@@ -1,4 +1,4 @@
-using EveOPreview.Services;
+﻿using EveOPreview.Services;
 using EveOPreview.Configuration;
 using EveOPreview.Localization;
 using EveOPreview.Properties;
@@ -391,6 +391,9 @@ namespace EveOPreview.View
 		private ViewZoomAnchor _cachedOverlayLabelAnchor;
 		private ViewZoomAnchor _cachedCycleGroupIndicatorAnchor;
 		private bool _suppressEvents;
+		// Ultimo valor aplicado pelo presenter; referencia quando o combo ainda
+		// nao tem selecao (SelectedIndex=-1 no boot). Sem isso o save gravava 0.
+		private ViewAnimationStyle _lastAnimationStyle = ViewAnimationStyle.OriginalAnimation;
 		private Size _minimumSize;
 		private Size _maximumSize;
 		private string _iconName;
@@ -633,13 +636,21 @@ namespace EveOPreview.View
 			get => this.HideCaptionOnClientsCheckBox.Checked;
 			set => this.HideCaptionOnClientsCheckBox.Checked = value;
 		}
+
 		public ViewAnimationStyle WindowsAnimationStyle
 		{
 			// A ordem dos itens do combo acompanha os valores do enum.
-			get => (ViewAnimationStyle)Math.Max(0, this.AnimationStyleCombo.SelectedIndex);
-			set => this.AnimationStyleCombo.SelectedIndex = (int)value;
+			// Combo sem selecao devolve o ultimo valor aplicado; SelectedIndex=-1
+			// virava 0 (OriginalAnimation) e estragava o JSON no save (bug 8.3.12).
+			get => this.AnimationStyleCombo.SelectedIndex < 0
+				? this._lastAnimationStyle
+				: (ViewAnimationStyle)this.AnimationStyleCombo.SelectedIndex;
+			set
+			{
+				this._lastAnimationStyle = value;
+				this.AnimationStyleCombo.SelectedIndex = (int)value;
+			}
 		}
-
 		public bool ShowThumbnailsAlwaysOnTop
 		{
 			get => this.ShowThumbnailsAlwaysOnTopCheckBox.Checked;
@@ -879,8 +890,14 @@ namespace EveOPreview.View
 			this._context.MainForm = this;
 
 			this._suppressEvents = true;
-			this.FormActivated?.Invoke();
-			this._suppressEvents = false;
+			try
+			{
+				this.FormActivated?.Invoke();
+			}
+			finally
+			{
+				this._suppressEvents = false;
+			}
 
 			Application.Run(this._context);
 		}
