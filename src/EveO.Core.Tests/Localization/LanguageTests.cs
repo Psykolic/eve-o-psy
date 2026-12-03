@@ -1,6 +1,8 @@
 using System;
 using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Xml.Linq;
 using EveOPreview.Configuration;
 using EveOPreview.Configuration.Implementation;
 using EveOPreview.Localization;
@@ -191,6 +193,54 @@ public sealed class LanguageTests : IDisposable
         {
             CultureInfo.CurrentUICulture = previousUiCulture;
         }
+    }
+
+    [Fact]
+    public void GlossarioPtBr_RealcaClienteAtivoESegueComDestaqueParaSpotlight()
+    {
+        // Os textos do MainForm vivem no satélite do Presentation, que o Core.Tests
+        // não referencia; a decisão de glossário é travada lendo o resx de origem.
+        string sourceRoot = LocalizedResxSourceRoot();
+        string mainForm = Path.Combine(
+            sourceRoot,
+            "EveO.Presentation",
+            "View",
+            "Implementation",
+            "MainForm.pt-BR.resx");
+
+        Assert.Equal("Realçar cliente ativo", ResxValue(mainForm, "EnableActiveClientHighlightCheckBox.Text"));
+        Assert.Equal("Destaque", ResxValue(mainForm, "SpotlightTabPage.Text"));
+
+        // "Destacar" fica reservado ao conceito de destaque (spotlight).
+        foreach (string resx in Directory.GetFiles(sourceRoot, "*.pt-BR.resx", SearchOption.AllDirectories))
+        {
+            Assert.DoesNotContain("Destacar", File.ReadAllText(resx));
+        }
+    }
+
+    private static string LocalizedResxSourceRoot()
+    {
+        DirectoryInfo directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory != null)
+        {
+            string candidate = Path.Combine(directory.FullName, "src");
+            if (Directory.Exists(candidate))
+            {
+                return candidate;
+            }
+
+            directory = directory.Parent;
+        }
+
+        throw new DirectoryNotFoundException("Pasta 'src' do repositório não encontrada a partir de " + AppContext.BaseDirectory);
+    }
+
+    private static string ResxValue(string path, string name)
+    {
+        XDocument document = XDocument.Load(path);
+        XElement data = document.Root?.Elements("data").Single(element => (string)element.Attribute("name") == name);
+
+        return data?.Element("value")?.Value;
     }
 
     public void Dispose()
