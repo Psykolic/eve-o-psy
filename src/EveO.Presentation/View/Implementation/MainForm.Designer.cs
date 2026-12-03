@@ -314,10 +314,10 @@ namespace EveOPreview.View
 			// 
 			AnimationStyleCombo.DropDownStyle = ComboBoxStyle.DropDownList;
 			AnimationStyleCombo.FormattingEnabled = true;
-			AnimationStyleCombo.Location = new Point(105, 93);
+			AnimationStyleCombo.Location = new Point(125, 93);
 			AnimationStyleCombo.Margin = new Padding(4);
 			AnimationStyleCombo.Name = "AnimationStyleCombo";
-			AnimationStyleCombo.Size = new Size(177, 23);
+			AnimationStyleCombo.Size = new Size(157, 23);
 			AnimationStyleCombo.TabIndex = 26;
 			AnimationStyleCombo.SelectedIndexChanged += OptionChanged_Handler;
 			// 
@@ -1555,9 +1555,11 @@ namespace EveOPreview.View
 			// 
 			// DescriptionLabel
 			// 
+			DescriptionLabel.AutoSize = true;
 			DescriptionLabel.BackColor = Color.Transparent;
 			DescriptionLabel.Location = new Point(0, 34);
 			DescriptionLabel.Margin = new Padding(4, 0, 4, 0);
+			DescriptionLabel.MaximumSize = new Size(304, 0);
 			DescriptionLabel.Name = "DescriptionLabel";
 			DescriptionLabel.Padding = new Padding(9, 4, 9, 4);
 			DescriptionLabel.Size = new Size(304, 167);

@@ -456,10 +456,43 @@ namespace EveOPreview.View
 			this.LanguageCombo.Items.Add(new LanguageOption(AppLanguage.BrazilianPortuguese, "Português (Brasil)"));
 			this.LanguageCombo.SelectedIndex = 0;
 
+			// A descricao da aba Sobre e AutoSize (a altura muda com o idioma): credito
+			// e link passam a ficar logo abaixo dela e a janela cresce se faltar espaco.
+			this.AjustaPaginaSobre();
+
 			// A aba Grupos e construida em codigo (nao no Designer gerado) e a navegacao
 			// em blocos substitui o TabControl: as telas viram paineis num host unico.
 			this.BuildCycleGroupsPanel();
 			this.BuildLayout();
+		}
+
+		/// <summary>
+		/// Reposiciona credito e link da aba Sobre logo abaixo da descricao (AutoSize,
+		/// cuja altura depende do idioma) e cresce a janela se o rodape nao couber.
+		/// </summary>
+		private void AjustaPaginaSobre()
+		{
+			Control pagina = this.ContentTabControl.TabPages["AboutTabPage"];
+			Control painel = pagina?.Controls["AboutPanel"];
+			Control descricao = painel?.Controls["DescriptionLabel"];
+			Control credito = painel?.Controls["CreditMaintLabel"];
+			Control rotuloLink = painel?.Controls["DocumentationLinkLabel"];
+			Control link = painel?.Controls["DocumentationLink"];
+			if (descricao == null || credito == null || rotuloLink == null || link == null)
+			{
+				return;
+			}
+
+			credito.Top = descricao.Bottom + 2;
+			rotuloLink.Top = credito.Bottom;
+			link.Top = rotuloLink.Bottom;
+
+			// Altura minima da janela: nav (128) + padding do host (8) + rodape com folga (6).
+			int alturaNecessaria = link.Bottom + 6 + 8 + 128;
+			if (this.ClientSize.Height < alturaNecessaria)
+			{
+				this.ClientSize = new Size(this.ClientSize.Width, alturaNecessaria);
+			}
 		}
 
 		public bool MinimizeToTray
