@@ -106,7 +106,7 @@ namespace EveOPreview.Configuration.Implementation
 
 			this.ExecutablesToPreview = new List<string> { "exefile" };
 
-			this.MinimizeToTray = false;
+			this.MinimizeToTray = true;
 			this.DarkTheme = true;
 			this.ThumbnailRefreshPeriod = 500;
 			// Fase 2.2 (ADR-006): refresh event-driven, com tick lento de reconciliacao
@@ -132,20 +132,20 @@ namespace EveOPreview.Configuration.Implementation
 			this.SpotlightLayout = new Dictionary<string, Point>();
 			this.PerClientSpotlightRegion = new Dictionary<string, Rectangle>();
 
-			this.EnableClientLayoutTracking = false;
+			this.EnableClientLayoutTracking = true;
 			this.HideActiveClientThumbnail = false;
 			this.HideLoginClientThumbnail = false;
 			this.MinimizeInactiveClients = false;
-			this.HideCaptionOnClients = false;
+			this.HideCaptionOnClients = true;
 			this.WindowsAnimationStyle = AnimationStyle.NoAnimation;
 			this.ShowThumbnailsAlwaysOnTop = true;
 			this.EnablePerClientThumbnailLayouts = false;
 
 			this.HideThumbnailsOnLostFocus = false;
-			this.PreventPreviews = false;
+			this.PreventPreviews = true;
 			this.HideThumbnailsDelay = 2; // 2 thumbnails refresh cycles (1.0 sec)
 
-			this.ThumbnailSize = new Size(384, 216);
+			this.ThumbnailSize = new Size(50, 28);
 			this.ThumbnailMinimumSize = ThumbnailConfiguration.DEFAULT_THUMBNAIL_MINIMUM_SIZE;
 			this.ThumbnailMaximumSize = new Size(960, 540);
 			this.ThumbnailKeepAspectRatio = true;
@@ -163,10 +163,10 @@ namespace EveOPreview.Configuration.Implementation
 			this.LockThumbnailLocation = false;
 
 			this.ThumbnailSnapToGrid = true;
-			this.ThumbnailSnapToGridSizeX = 100;
-			this.ThumbnailSnapToGridSizeY = 50;
+			this.ThumbnailSnapToGridSizeX = 5;
+			this.ThumbnailSnapToGridSizeY = 5;
 
-            this.EnableActiveClientHighlight = false;
+            this.EnableActiveClientHighlight = true;
 			this.ActiveClientHighlightColor = Color.GreenYellow;
 			this.PreventPreviewColor = Color.Purple;
 			this.ActiveClientHighlightThickness = 3;
