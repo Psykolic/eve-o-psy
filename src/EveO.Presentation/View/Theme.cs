@@ -43,6 +43,46 @@ namespace EveOPreview.View
 			}
 		}
 
+		/// <summary>
+		/// Botão desabilitado no tema escuro: o WinForms desenha o texto com uma cor
+		/// quase preta (ignora o ForeColor do tema) e ele some no fundo escuro.
+		/// Reapresenta o texto em cinza claro legível (Muted).
+		/// </summary>
+		private static void PintaBotaoDesabilitado(object remetente, PaintEventArgs e)
+		{
+			if (!Dark)
+			{
+				return;
+			}
+
+			Button botao = (Button)remetente;
+			if (botao.Enabled || botao.Text.Length == 0)
+			{
+				return;
+			}
+
+			// Apaga o texto escuro desenhado pelo WinForms e repinta legível,
+			// reconstruindo a borda plana coberta pelo preenchimento.
+			using (SolidBrush pincel = new SolidBrush(botao.BackColor))
+			{
+				e.Graphics.FillRectangle(pincel, botao.ClientRectangle);
+			}
+
+			ControlPaint.DrawBorder(
+				e.Graphics,
+				botao.ClientRectangle,
+				botao.FlatAppearance.BorderColor,
+				ButtonBorderStyle.Solid);
+
+			TextRenderer.DrawText(
+				e.Graphics,
+				botao.Text,
+				botao.Font,
+				botao.ClientRectangle,
+				BoxDisabledText,
+				TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine);
+		}
+
 		/// <summary>Desenha o item do combo (fechado e aberto) com a paleta do tema.</summary>
 		private static void DesenharItemCombo(object remetente, DrawItemEventArgs e)
 		{
@@ -110,6 +150,8 @@ namespace EveOPreview.View
 					botao.ForeColor = tinta;
 					botao.FlatStyle = FlatStyle.Flat;
 					botao.FlatAppearance.BorderColor = escuro ? Line : SystemColors.ControlDark;
+					botao.Paint -= PintaBotaoDesabilitado;
+					botao.Paint += PintaBotaoDesabilitado;
 					break;
 
 				case TextBox texto:
