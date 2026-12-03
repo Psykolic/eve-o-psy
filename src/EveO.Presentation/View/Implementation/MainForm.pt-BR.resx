@@ -124,7 +124,7 @@
     <value>Cor</value>
   </data>
   <data name="EnableActiveClientHighlightCheckBox.Text" xml:space="preserve">
-    <value>Destacar cliente ativo</value>
+    <value>Realçar cliente ativo</value>
   </data>
   <data name="ShowThumbnailOverlaysCheckBox.Text" xml:space="preserve">
     <value>Mostrar sobreposição</value>
