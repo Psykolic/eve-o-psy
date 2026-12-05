@@ -21,6 +21,9 @@
   <data name="TitleMenuItem.Text" xml:space="preserve">
     <value>EVE-O-Preview</value>
   </data>
+  <data name="CaptureDiagnosticsMenuItem.Text" xml:space="preserve">
+    <value>Capturar diagnóstico</value>
+  </data>
   <data name="GeneralTabPage.Text" xml:space="preserve">
     <value>Geral</value>
   </data>

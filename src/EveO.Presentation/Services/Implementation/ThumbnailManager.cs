@@ -13,6 +13,7 @@ using System.Drawing;
 using System.Linq;
 using System.Net;
 using System.Reflection.Metadata;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Controls;
@@ -132,6 +133,10 @@ namespace EveOPreview.Services
 
 			// Thumbnails DWM registradas = views vivas (é o que o gerenciador mantém).
 			EveOMetrics.DwmHandleProvider = () => this._thumbnailViews.Count;
+
+			// Diagnóstico sob demanda: o provedor aponta para ESTA instância; se um
+			// novo gerenciador for criado, a referência é substituída.
+			DiagnosticsCapture.ManagerSnapshotProvider = this.CaptureSnapshot;
 			this._asyncOperations = new AsyncOperationTracker();
 			this._spotlightsVisible = true;
 			this._spotlightLayoutDirty = false;
@@ -1163,6 +1168,52 @@ namespace EveOPreview.Services
 
 			view.Close();
 			return true;
+		}
+
+		/// <summary>
+		/// Retrato do estado interno para o diagnóstico sob demanda (item da bandeja).
+		/// Roda na thread de UI: o dicionário de views é confinado a ela. Somente
+		/// leitura — nada aqui altera o estado do gerenciador.
+		/// </summary>
+		public string CaptureSnapshot()
+		{
+			this.EnsureThumbnailViewsThread(nameof(this.CaptureSnapshot));
+
+			StringBuilder snapshot = new StringBuilder();
+
+			snapshot.AppendLine(
+				"views=" + this._thumbnailViews.Count.ToString()
+				+ " spotlights=" + this._spotlightViews.Count.ToString());
+
+			snapshot.AppendLine(
+				"cliente ativo: \"" + this._activeClient.Title + "\""
+				+ " (0x" + this._activeClient.Handle.ToInt64().ToString("X") + ")");
+
+			foreach (KeyValuePair<IntPtr, IThumbnailView> entry in this._thumbnailViews)
+			{
+				IThumbnailView view = entry.Value;
+				snapshot.AppendLine(
+					"thumb: 0x" + view.Id.ToInt64().ToString("X")
+					+ " titulo=\"" + view.Title + "\""
+					+ " ativa=" + (view.IsActive ? "sim" : "nao")
+					+ " spotlight=" + (view.IsSpotlight ? "sim" : "nao")
+					+ " disposed=" + (view.IsDisposed ? "sim" : "nao")
+					+ " local=" + view.ThumbnailLocation.ToString()
+					+ " tamanho=" + view.ThumbnailSize.ToString());
+			}
+
+			foreach (KeyValuePair<IntPtr, IThumbnailView> entry in this._spotlightViews)
+			{
+				IThumbnailView view = entry.Value;
+				snapshot.AppendLine(
+					"spotlight: 0x" + view.Id.ToInt64().ToString("X")
+					+ " titulo=\"" + view.Title + "\""
+					+ " disposed=" + (view.IsDisposed ? "sim" : "nao")
+					+ " local=" + view.ThumbnailLocation.ToString()
+					+ " tamanho=" + view.ThumbnailSize.ToString());
+			}
+
+			return snapshot.ToString();
 		}
 
 		private void RefreshThumbnails()

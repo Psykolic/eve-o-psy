@@ -18,6 +18,15 @@
   <data name="ExceptionHandler.CrashLogLabel" xml:space="preserve">
     <value>Crash log: </value>
   </data>
+  <data name="Diagnostics.CapturedMessage" xml:space="preserve">
+    <value>Diagnostics saved to: {0}</value>
+  </data>
+  <data name="Diagnostics.RestartQuestion" xml:space="preserve">
+    <value>Restart EVE-O Preview now?</value>
+  </data>
+  <data name="Diagnostics.CaptureFailed" xml:space="preserve">
+    <value>Failed to capture diagnostics.</value>
+  </data>
   <data name="Configuration.Section" xml:space="preserve">
     <value>configuration</value>
   </data>

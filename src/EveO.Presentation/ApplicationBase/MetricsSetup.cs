@@ -31,6 +31,9 @@ namespace EveOPreview
 				? Path.Combine(Path.GetTempPath(), "EVE-O-Preview-metrics.log")
 				: appConfig.MetricsSnapshotPath;
 
+			// A captura de diagnóstico sob demanda inclui a cauda deste log.
+			DiagnosticsCapture.MetricsSnapshotPath = path;
+
 			// Um retrato a cada 30 s dá para ver tendência (handles, CPU, refresh) sem
 			// encher o disco: 2.880 linhas por dia, ~0,2 MB.
 			EveOMetrics.ConfigureSnapshot(path, TimeSpan.FromSeconds(30));
