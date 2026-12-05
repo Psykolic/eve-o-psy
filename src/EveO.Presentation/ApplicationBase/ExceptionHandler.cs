@@ -25,11 +25,11 @@ namespace EveOPreview
 	{
 		private const string EXCEPTION_DUMP_FILE_PATTERN = "EVE-O-Preview-*.log";
 		private const string CONFIGURATION_FILE_NAME = "EVE-O-Preview.json";
-		private const int EXCEPTION_DUMP_FILES_TO_KEEP = 5;
+		internal const int EXCEPTION_DUMP_FILES_TO_KEEP = 5;
 		private const uint GR_GDIOBJECTS = 0;
 		private const uint GR_USEROBJECTS = 1;
 
-		private static readonly DateTime ProcessStartUtc = DateTime.UtcNow;
+		internal static readonly DateTime ProcessStartUtc = DateTime.UtcNow;
 
 		public void SetupExceptionHandlers()
 		{
@@ -95,7 +95,7 @@ namespace EveOPreview
 			return path;
 		}
 
-		private static void PruneOldCrashLogs(string directory)
+		internal static void PruneOldCrashLogs(string directory)
 		{
 			if (string.IsNullOrEmpty(directory))
 			{
@@ -124,7 +124,7 @@ namespace EveOPreview
 			}
 		}
 
-		private static string GetLogDirectory()
+		internal static string GetLogDirectory()
 		{
 			try
 			{
@@ -136,7 +136,7 @@ namespace EveOPreview
 			}
 		}
 
-		private static List<string> EnumerateCrashLogs(string directory)
+		internal static List<string> EnumerateCrashLogs(string directory)
 		{
 			try
 			{
@@ -190,7 +190,7 @@ namespace EveOPreview
 			}
 		}
 
-		private static string GetApplicationVersion()
+		internal static string GetApplicationVersion()
 		{
 			Version version = Assembly.GetEntryAssembly()?.GetName().Version;
 
@@ -202,12 +202,12 @@ namespace EveOPreview
 			return version == null ? "desconhecida" : version.ToString();
 		}
 
-		private static string FormatUtc(DateTime timestamp)
+		internal static string FormatUtc(DateTime timestamp)
 		{
 			return timestamp.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
 		}
 
-		private static string FormatUptime(TimeSpan uptime)
+		internal static string FormatUptime(TimeSpan uptime)
 		{
 			return string.Format(
 				CultureInfo.InvariantCulture,
@@ -218,7 +218,7 @@ namespace EveOPreview
 				uptime.Seconds);
 		}
 
-		private static string FormatWorkingSet()
+		internal static string FormatWorkingSet()
 		{
 			long bytes = Environment.WorkingSet;
 			double megabytes = bytes / (1024d * 1024d);
@@ -230,7 +230,7 @@ namespace EveOPreview
 				bytes);
 		}
 
-		private static void AppendGuiResourceCounts(StringBuilder builder)
+		internal static void AppendGuiResourceCounts(StringBuilder builder)
 		{
 			try
 			{
@@ -278,7 +278,7 @@ namespace EveOPreview
 			}
 		}
 
-		private static string GetConfigPath()
+		internal static string GetConfigPath()
 		{
 			string[] candidates =
 			{

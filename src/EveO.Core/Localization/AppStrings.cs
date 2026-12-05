@@ -18,6 +18,12 @@ namespace EveOPreview.Localization
 
 		public static string CrashLogLabel => AppStrings.GetString("ExceptionHandler.CrashLogLabel");
 
+		public static string DiagnosticsCapturedMessage => AppStrings.GetString("Diagnostics.CapturedMessage");
+
+		public static string DiagnosticsRestartQuestion => AppStrings.GetString("Diagnostics.RestartQuestion");
+
+		public static string DiagnosticsCaptureFailed => AppStrings.GetString("Diagnostics.CaptureFailed");
+
 		/// <summary>Chave exibida antes da mensagem de config não carregada.</summary>
 		public static string ConfigurationSection => AppStrings.GetString("Configuration.Section");
 

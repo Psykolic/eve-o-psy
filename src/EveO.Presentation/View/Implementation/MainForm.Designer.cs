@@ -35,6 +35,7 @@ namespace EveOPreview.View
 			ToolStripMenuItem RestoreWindowMenuItem;
 			ToolStripMenuItem ExitMenuItem;
 			ToolStripMenuItem TitleMenuItem;
+			ToolStripMenuItem CaptureDiagnosticsMenuItem;
 			ToolStripSeparator SeparatorMenuItem;
 			TabPage GeneralTabPage;
 			Panel GeneralSettingsPanel;
@@ -145,6 +146,7 @@ namespace EveOPreview.View
 			RestoreWindowMenuItem = new ToolStripMenuItem();
 			ExitMenuItem = new ToolStripMenuItem();
 			TitleMenuItem = new ToolStripMenuItem();
+			CaptureDiagnosticsMenuItem = new ToolStripMenuItem();
 			SeparatorMenuItem = new ToolStripSeparator();
 			ContentTabControl = new TabControl();
 			GeneralTabPage = new TabPage();
@@ -223,11 +225,18 @@ namespace EveOPreview.View
 			TitleMenuItem.Name = "TitleMenuItem";
 			TitleMenuItem.Size = new Size(153, 22);
 			TitleMenuItem.Text = "EVE-O-Preview";
-			// 
+			//
 			// SeparatorMenuItem
-			// 
+			//
 			SeparatorMenuItem.Name = "SeparatorMenuItem";
 			SeparatorMenuItem.Size = new Size(150, 6);
+			//
+			// CaptureDiagnosticsMenuItem
+			//
+			CaptureDiagnosticsMenuItem.Name = "CaptureDiagnosticsMenuItem";
+			CaptureDiagnosticsMenuItem.Size = new Size(153, 22);
+			CaptureDiagnosticsMenuItem.Text = "Capture diagnostics";
+			CaptureDiagnosticsMenuItem.Click += CaptureDiagnosticsMenuItemClick_Handler;
 			// 
 			// ContentTabControl
 			// 
@@ -1611,9 +1620,9 @@ namespace EveOPreview.View
 			// TrayMenu
 			// 
 			TrayMenu.ImageScalingSize = new Size(24, 24);
-			TrayMenu.Items.AddRange(new ToolStripItem[] { TitleMenuItem, RestoreWindowMenuItem, SeparatorMenuItem, ExitMenuItem });
+			TrayMenu.Items.AddRange(new ToolStripItem[] { TitleMenuItem, RestoreWindowMenuItem, CaptureDiagnosticsMenuItem, SeparatorMenuItem, ExitMenuItem });
 			TrayMenu.Name = "contextMenuStrip1";
-			TrayMenu.Size = new Size(154, 76);
+			TrayMenu.Size = new Size(154, 98);
 			// 
 			// Localização: os textos em inglês acima servem de padrão; o resx
 			// (e o .pt-BR.resx ao lado) sobrescreve conforme a cultura de UI.
@@ -1621,6 +1630,7 @@ namespace EveOPreview.View
 			resources.ApplyResources(RestoreWindowMenuItem, "RestoreWindowMenuItem");
 			resources.ApplyResources(ExitMenuItem, "ExitMenuItem");
 			resources.ApplyResources(TitleMenuItem, "TitleMenuItem");
+			resources.ApplyResources(CaptureDiagnosticsMenuItem, "CaptureDiagnosticsMenuItem");
 			resources.ApplyResources(GeneralTabPage, "GeneralTabPage");
 			resources.ApplyResources(HideCaptionOnClientsCheckBox, "HideCaptionOnClientsCheckBox");
 			resources.ApplyResources(label4, "label4");

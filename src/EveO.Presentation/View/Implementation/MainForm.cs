@@ -4,6 +4,7 @@ using EveOPreview.Localization;
 using EveOPreview.Properties;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
@@ -1438,6 +1439,48 @@ namespace EveOPreview.View
 
 		private void ExitMenuItemClick_Handler(object sender, EventArgs e)
 		{
+			this.ApplicationExitRequested?.Invoke();
+		}
+
+		private void CaptureDiagnosticsMenuItemClick_Handler(object sender, EventArgs e)
+		{
+			string path;
+			try
+			{
+				path = DiagnosticsCapture.Capture();
+			}
+			catch (Exception exception)
+			{
+				MessageBox.Show(
+					AppStrings.DiagnosticsCaptureFailed + Environment.NewLine + exception.Message,
+					Application.ProductName,
+					MessageBoxButtons.OK,
+					MessageBoxIcon.Error);
+				return;
+			}
+
+			MessageBox.Show(
+				string.Format(AppStrings.DiagnosticsCapturedMessage, path),
+				Application.ProductName,
+				MessageBoxButtons.OK,
+				MessageBoxIcon.Information);
+
+			if (MessageBox.Show(
+					AppStrings.DiagnosticsRestartQuestion,
+					Application.ProductName,
+					MessageBoxButtons.YesNo,
+					MessageBoxIcon.Question) != DialogResult.Yes)
+			{
+				return;
+			}
+
+			// O mutex de instância única precisa ser solto ANTES de abrir a nova
+			// instância; depois disso o encerramento é o mesmo do item Sair.
+			SingleInstanceMutex.Release();
+			Process.Start(new ProcessStartInfo(Application.ExecutablePath)
+			{
+				UseShellExecute = true
+			});
 			this.ApplicationExitRequested?.Invoke();
 		}
 		#endregion

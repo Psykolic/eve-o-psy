@@ -127,6 +127,9 @@
   <data name="TitleMenuItem.GenerateMember" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
+  <data name="CaptureDiagnosticsMenuItem.GenerateMember" type="System.Boolean, mscorlib">
+    <value>False</value>
+  </data>
   <data name="SeparatorMenuItem.GenerateMember" type="System.Boolean, mscorlib">
     <value>False</value>
   </data>
@@ -1331,6 +1334,9 @@ The program does NOT
   </data>
   <data name="TitleMenuItem.Text" xml:space="preserve">
     <value>EVE-O-Preview</value>
+  </data>
+  <data name="CaptureDiagnosticsMenuItem.Text" xml:space="preserve">
+    <value>Capture diagnostics</value>
   </data>
   <data name="GeneralTabPage.Text" xml:space="preserve">
     <value>General</value>
