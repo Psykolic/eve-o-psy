@@ -142,24 +142,6 @@ namespace EveO.Tests.Configuration
         }
 
         [Fact]
-        public void Test_RenameSpotlightClientMovesSettings()
-        {
-            var config = new ThumbnailConfiguration();
-            config.SpotlightClients.Add("EVE");
-            config.SetSpotlightSize("EVE", new Size(800, 450));
-            config.SetSpotlightLocation("EVE", new Point(10, 20));
-            config.SetSpotlightRegion("EVE", new Rectangle(5, 6, 300, 200));
-
-            config.RenameSpotlightClient("EVE", "EVE - Test Pilot");
-
-            config.SpotlightClients.Should().Contain("EVE - Test Pilot");
-            config.SpotlightClients.Should().NotContain("EVE");
-            config.GetSpotlightSize("EVE - Test Pilot", Size.Empty).Should().Be(new Size(800, 450));
-            config.GetSpotlightLocation("EVE - Test Pilot", Point.Empty).Should().Be(new Point(10, 20));
-            config.GetSpotlightRegion("EVE - Test Pilot").Should().Be(new Rectangle(5, 6, 300, 200));
-        }
-
-        [Fact]
         public void Test_SpotlightRegion_IsStoredPerClient()
         {
             var config = new ThumbnailConfiguration();

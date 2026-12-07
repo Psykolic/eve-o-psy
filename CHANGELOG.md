@@ -5,7 +5,13 @@ versão (medições, decisões, limitações) está em [`docs/releases`](docs/re
 
 ## [Não publicado]
 
-Nada ainda.
+### Corrigido
+
+- Trocar de personagem não move mais a config de spotlight (posição, tamanho, recorte) nem a
+  label para o personagem que loga em seguida no mesmo cliente. Com vários clientes na seleção
+  de personagem ao mesmo tempo, todos passavam pela chave `EVE` e a config de um personagem ia
+  parar em outro ou se perdia. Agora a config fica com o personagem e o spotlight do cliente é
+  recriado com a config de quem logou.
 
 ## [8.3.11] — 2026-11-23
 

@@ -455,37 +455,6 @@ namespace EveOPreview.Configuration.Implementation
 			this.PerClientSpotlightRegion[currentClient] = region;
 		}
 
-		public void RenameSpotlightClient(string oldTitle, string newTitle)
-		{
-			if (string.IsNullOrEmpty(oldTitle) || string.IsNullOrEmpty(newTitle) || oldTitle == newTitle)
-			{
-				return;
-			}
-
-			int index = this.SpotlightClients.IndexOf(oldTitle);
-			if (index >= 0)
-			{
-				this.SpotlightClients[index] = newTitle;
-			}
-
-			if (this.PerClientSpotlightSize.TryGetValue(oldTitle, out Size size))
-			{
-				this.PerClientSpotlightSize.Remove(oldTitle);
-				this.PerClientSpotlightSize[newTitle] = size;
-			}
-
-			if (this.SpotlightLayout.TryGetValue(oldTitle, out Point location))
-			{
-				this.SpotlightLayout.Remove(oldTitle);
-				this.SpotlightLayout[newTitle] = location;
-			}
-
-			if (this.PerClientSpotlightRegion.TryGetValue(oldTitle, out Rectangle region))
-			{
-				this.PerClientSpotlightRegion.Remove(oldTitle);
-				this.PerClientSpotlightRegion[newTitle] = region;
-			}
-		}
 		public ZoomAnchor GetZoomAnchor(string currentClient, ZoomAnchor defaultZoomAnchor)
 		{
 			ZoomAnchor zoomAnchor;
@@ -606,23 +575,6 @@ namespace EveOPreview.Configuration.Implementation
 			}
 
 			this.PerClientLabel[currentClient] = sanitized;
-		}
-
-		/// <summary>Move a label quando o cliente troca de nome (troca de personagem).</summary>
-		public void RenameClientLabel(string oldTitle, string newTitle)
-		{
-			if (string.IsNullOrEmpty(oldTitle) || string.IsNullOrEmpty(newTitle) || oldTitle == newTitle)
-			{
-				return;
-			}
-
-			if (this.PerClientLabel == null || !this.PerClientLabel.TryGetValue(oldTitle, out string label))
-			{
-				return;
-			}
-
-			this.PerClientLabel.Remove(oldTitle);
-			this.PerClientLabel[newTitle] = label;
 		}
 
 		public bool IsPriorityClient(string currentClient)
