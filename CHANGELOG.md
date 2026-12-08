@@ -5,6 +5,11 @@ versão (medições, decisões, limitações) está em [`docs/releases`](docs/re
 
 ## [Não publicado]
 
+### Alterado
+
+- A esteira do projeto passou a ser o **Forgejo**; o **GitHub** é espelho público, sincronizado
+  FJ→GH.
+
 ### Corrigido
 
 - Trocar de personagem não move mais a config de spotlight (posição, tamanho, recorte) nem a
