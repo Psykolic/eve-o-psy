@@ -1,0 +1,139 @@
+diff --git a/src/EveO.Presentation/View/Implementation/LiveThumbnailView.cs b/src/EveO.Presentation/View/Implementation/LiveThumbnailView.cs
+index ac6f768..1c44439 100644
+--- a/src/EveO.Presentation/View/Implementation/LiveThumbnailView.cs
++++ b/src/EveO.Presentation/View/Implementation/LiveThumbnailView.cs
+@@ -24,10 +24,16 @@ namespace EveOPreview.View
+ 
+ 		protected override void RefreshThumbnail(bool forceRefresh)
+ 		{
++			// Sem registro, ou com refresh forçado e previews ativas, uma nova
++			// miniatura substitui a atual. Com previews desativadas o refresh
++			// forçado mantém o registro: descartá-lo sem substituto deixava a
++			// view referenciando uma miniatura já liberada (issue #20).
++			bool registerThumbnail = (this._thumbnail == null) || forceRefresh && ! this.IsPreventPreviews();
++
+ 			// To prevent flickering the old broken thumbnail is removed AFTER the new shiny one is created
+-			IDwmThumbnail obsoleteThumbnail = forceRefresh ? this._thumbnail : null;
++			IDwmThumbnail obsoleteThumbnail = registerThumbnail ? this._thumbnail : null;
+ 
+-			if ((this._thumbnail == null) || forceRefresh && ! this.IsPreventPreviews() )
++			if (registerThumbnail)
+ 			{
+ 				this.RegisterThumbnail();
+ 			}
+diff --git a/src/EveO.Tests/Windows/LiveThumbnailViewRefreshTests.cs b/src/EveO.Tests/Windows/LiveThumbnailViewRefreshTests.cs
+new file mode 100644
+index 0000000..8392ba6
+--- /dev/null
++++ b/src/EveO.Tests/Windows/LiveThumbnailViewRefreshTests.cs
+@@ -0,0 +1,110 @@
++using System.Reflection;
++using EveOPreview.Configuration.Implementation;
++using EveOPreview.Services;
++using EveOPreview.View;
++using Moq;
++
++namespace EveO.Tests.Windows;
++
++/// <summary>
++/// Regressão da issue #20: um refresh forçado com as previews desativadas
++/// descartava o registro DWM atual sem registrar substituto, e a view continuava
++/// referenciando uma miniatura já liberada. O teste chama o RefreshThumbnail real
++/// da <see cref="LiveThumbnailView"/> para exercitar a lógica de descarte.
++/// </summary>
++public sealed class LiveThumbnailViewRefreshTests
++{
++    [Fact]
++    public void RefreshForcadoComPreventPreviews_MantemRegistroAtualSemDescartar()
++    {
++        var config = new ThumbnailConfiguration { PreventPreviews = true };
++        var registro = new Mock<IDwmThumbnail>(MockBehavior.Loose);
++        var windowManager = new Mock<IWindowManager>(MockBehavior.Loose);
++        windowManager
++            .Setup(m => m.GetLiveThumbnail(It.IsAny<IntPtr>(), It.IsAny<IntPtr>()))
++            .Returns(registro.Object);
++
++        using var view = NovaView(windowManager.Object, config);
++        RefreshThumbnail(view, forceRefresh: false);
++
++        // Antes da correção este refresh descartava o registro sem substituto.
++        RefreshThumbnail(view, forceRefresh: true);
++
++        windowManager.Verify(
++            m => m.GetLiveThumbnail(It.IsAny<IntPtr>(), It.IsAny<IntPtr>()),
++            Times.Once);
++        registro.Verify(t => t.Dispose(), Times.Never);
++        Assert.Same(registro.Object, MiniaturaAtual(view));
++    }
++
++    [Fact]
++    public void RefreshForcadoComPreviewAtiva_SubstituiEDescartaAnterior()
++    {
++        var config = new ThumbnailConfiguration { PreventPreviews = false };
++        var anterior = new Mock<IDwmThumbnail>(MockBehavior.Loose);
++        var substituto = new Mock<IDwmThumbnail>(MockBehavior.Loose);
++        var windowManager = new Mock<IWindowManager>(MockBehavior.Loose);
++        windowManager
++            .SetupSequence(m => m.GetLiveThumbnail(It.IsAny<IntPtr>(), It.IsAny<IntPtr>()))
++            .Returns(anterior.Object)
++            .Returns(substituto.Object);
++
++        using var view = NovaView(windowManager.Object, config);
++        RefreshThumbnail(view, forceRefresh: false);
++
++        RefreshThumbnail(view, forceRefresh: true);
++
++        windowManager.Verify(
++            m => m.GetLiveThumbnail(It.IsAny<IntPtr>(), It.IsAny<IntPtr>()),
++            Times.Exactly(2));
++        anterior.Verify(t => t.Dispose(), Times.Once);
++        substituto.Verify(t => t.Dispose(), Times.Never);
++        Assert.Same(substituto.Object, MiniaturaAtual(view));
++    }
++
++    [Fact]
++    public void InicializacaoRegistraEAposRefreshNaoForcadoNaoMexeNoRegistro()
++    {
++        var config = new ThumbnailConfiguration { PreventPreviews = true };
++        var registro = new Mock<IDwmThumbnail>(MockBehavior.Loose);
++        var windowManager = new Mock<IWindowManager>(MockBehavior.Loose);
++        windowManager
++            .Setup(m => m.GetLiveThumbnail(It.IsAny<IntPtr>(), It.IsAny<IntPtr>()))
++            .Returns(registro.Object);
++
++        using var view = NovaView(windowManager.Object, config);
++
++        // Inicialização: sem miniatura o refresh forçado registra normalmente,
++        // mesmo com as previews desativadas.
++        RefreshThumbnail(view, forceRefresh: true);
++        RefreshThumbnail(view, forceRefresh: false);
++
++        windowManager.Verify(
++            m => m.GetLiveThumbnail(It.IsAny<IntPtr>(), It.IsAny<IntPtr>()),
++            Times.Once);
++        registro.Verify(t => t.Dispose(), Times.Never);
++        Assert.Same(registro.Object, MiniaturaAtual(view));
++    }
++
++    private static LiveThumbnailView NovaView(IWindowManager windowManager, ThumbnailConfiguration config)
++    {
++        return new LiveThumbnailView(
++            windowManager,
++            config,
++            new Mock<IThumbnailManager>(MockBehavior.Loose).Object);
++    }
++
++    private static void RefreshThumbnail(LiveThumbnailView view, bool forceRefresh)
++    {
++        typeof(LiveThumbnailView)
++            .GetMethod("RefreshThumbnail", BindingFlags.Instance | BindingFlags.NonPublic)!
++            .Invoke(view, new object[] { forceRefresh });
++    }
++
++    private static IDwmThumbnail? MiniaturaAtual(LiveThumbnailView view)
++    {
++        return (IDwmThumbnail?)typeof(LiveThumbnailView)
++            .GetField("_thumbnail", BindingFlags.Instance | BindingFlags.NonPublic)!
++            .GetValue(view);
++    }
++}
