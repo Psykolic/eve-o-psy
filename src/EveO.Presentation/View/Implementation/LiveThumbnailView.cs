@@ -24,10 +24,16 @@ namespace EveOPreview.View
 
 		protected override void RefreshThumbnail(bool forceRefresh)
 		{
-			// To prevent flickering the old broken thumbnail is removed AFTER the new shiny one is created
-			IDwmThumbnail obsoleteThumbnail = forceRefresh ? this._thumbnail : null;
+			// Sem registro, ou com refresh forçado e previews ativas, uma nova
+			// miniatura substitui a atual. Com previews desativadas o refresh
+			// forçado mantém o registro: descartá-lo sem substituto deixava a
+			// view referenciando uma miniatura já liberada (issue #20).
+			bool registerThumbnail = (this._thumbnail == null) || forceRefresh && ! this.IsPreventPreviews();
 
-			if ((this._thumbnail == null) || forceRefresh && ! this.IsPreventPreviews() )
+			// To prevent flickering the old broken thumbnail is removed AFTER the new shiny one is created
+			IDwmThumbnail obsoleteThumbnail = registerThumbnail ? this._thumbnail : null;
+
+			if (registerThumbnail)
 			{
 				this.RegisterThumbnail();
 			}
