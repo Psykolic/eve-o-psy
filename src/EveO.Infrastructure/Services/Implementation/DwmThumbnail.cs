@@ -19,6 +19,10 @@ namespace EveOPreview.Services.Implementation
 			this._handle = new SafeDwmThumbnailHandle();
 		}
 
+		// Um SafeHandle fechado pode manter o último valor numérico: IsClosed precisa
+		// ser checado além de IsInvalid para não usar um registro já descartado.
+		public bool IsValid => !this._handle.IsClosed && !this._handle.IsInvalid;
+
 		public void Register(IntPtr destination, IntPtr source)
 		{
 			this._properties = new DWM_THUMBNAIL_PROPERTIES();
@@ -81,7 +85,7 @@ namespace EveOPreview.Services.Implementation
 
 		public void Update()
 		{
-			if ((!this._windowManager.IsCompositionEnabled) || this._handle.IsInvalid)
+			if ((!this._windowManager.IsCompositionEnabled) || !this.IsValid)
 			{
 				return;
 			}

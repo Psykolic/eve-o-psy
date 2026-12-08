@@ -9,6 +9,9 @@ namespace EveOPreview.Services
 	/// </summary>
 	public interface IDwmThumbnail : IDisposable
 	{
+		/// <summary>Indica se a miniatura ainda tem um registro válido no DWM.</summary>
+		bool IsValid { get; }
+
 		void Register(IntPtr destination, IntPtr source);
 		void Unregister();
 

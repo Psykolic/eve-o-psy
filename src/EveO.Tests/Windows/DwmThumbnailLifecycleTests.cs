@@ -1,3 +1,4 @@
+using System.Reflection;
 using EveOPreview.Services;
 using EveOPreview.Services.Implementation;
 using EveOPreview.Services.Interop;
@@ -50,6 +51,21 @@ public sealed class DwmThumbnailLifecycleTests
     }
 
     [Fact]
+    public void SemComposicao_RegistroFicaInvalido()
+    {
+        var thumbnail = Criar(composicao: false);
+
+        thumbnail.Register(new IntPtr(1), new IntPtr(2));
+        thumbnail.IsValid.Should().BeFalse();
+
+        thumbnail.Unregister();
+        thumbnail.IsValid.Should().BeFalse();
+
+        thumbnail.Dispose();
+        thumbnail.IsValid.Should().BeFalse();
+    }
+
+    [Fact]
     public void Dispose_NaoLancaSemComposicao()
     {
         var thumbnail = Criar(composicao: false);
@@ -59,5 +75,26 @@ public sealed class DwmThumbnailLifecycleTests
 
         // Depois do Dispose o objeto continua utilizável para Update (no-op).
         thumbnail.Update();
+    }
+
+    [Fact]
+    public void RegistroValido_DeixaDeSerValidoQuandoHandleEhFechado()
+    {
+        var thumbnail = Criar(composicao: false);
+        var handle = new SafeDwmThumbnailHandle(new IntPtr(0x1234));
+
+        var campoHandle = typeof(DwmThumbnail).GetField("_handle", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.NotNull(campoHandle);
+        campoHandle!.SetValue(thumbnail, handle);
+
+        thumbnail.IsValid.Should().BeTrue();
+
+        handle.Dispose();
+
+        // Um SafeHandle fechado conserva o último valor numérico: IsValid precisa
+        // rejeitar IsClosed para não usar um registro já descartado (issue #20).
+        handle.IsClosed.Should().BeTrue();
+        handle.IsInvalid.Should().BeFalse();
+        thumbnail.IsValid.Should().BeFalse();
     }
 }

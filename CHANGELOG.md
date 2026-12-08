@@ -7,6 +7,11 @@ versão (medições, decisões, limitações) está em [`docs/releases`](docs/re
 
 ### Corrigido
 
+- Miniaturas ao vivo com *Do not display previews* ativado não somem mais depois de um refresh
+  forçado: antes o registro DWM atual era descartado sem re-registrar, deixando a miniatura
+  morta até reabrir o aplicativo (issue #20). Registro invalidado no DWM agora é refeito, uma
+  falha de registro mantém o registro atual em vez de publicar um substituto inválido, e o
+  redimensionamento ignora um registro descartado.
 - Trocar de personagem não move mais a config de spotlight (posição, tamanho, recorte) nem a
   label para o personagem que loga em seguida no mesmo cliente. Com vários clientes na seleção
   de personagem ao mesmo tempo, todos passavam pela chave `EVE` e a config de um personagem ia
