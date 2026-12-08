@@ -1,0 +1,48 @@
+name: CI (Forgejo, Linux)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eveo-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+
+jobs:
+  linux:
+    name: "Linux (gate + pacote)"
+    runs-on: ess-linux
+    timeout-minutes: 30
+    steps:
+      - name: Checkout (git puro, sem actions externas)
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://oauth2:${{ github.token }}@192.168.18.24:3000/${{ github.repository }}.git" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+
+      - name: SDK
+        run: dotnet --version
+
+      - name: Gate (restore + build Release + testes de nucleo)
+        run: ./scripts/gate.sh
+
+      - name: Pacote win-x64 single-file
+        run: >
+          dotnet publish src/Eve-O-Preview/Eve-O-Preview.csproj -c Release -r win-x64
+          --self-contained false -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EVEOTARGET=Linux -p:EnableWindowsTargeting=true -o pkg
+
+      - name: Conferir artefato
+        run: test -s pkg/EVE-O-Preview.exe && ls -la pkg/EVE-O-Preview.exe
