@@ -46,3 +46,24 @@ jobs:
 
       - name: Conferir artefato
         run: test -s pkg/EVE-O-Preview.exe && ls -la pkg/EVE-O-Preview.exe
+
+  windows:
+    name: "Windows (build + testes)"
+    runs-on: ess-windows
+    timeout-minutes: 30
+    steps:
+      - name: Checkout (git puro, sem actions externas)
+        run: |
+          git init -q .
+          git fetch -q --depth 1 "https://oauth2:${{ github.token }}@192.168.18.24:3000/${{ github.repository }}.git" "${{ github.sha }}"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+
+      - name: SDK
+        run: dotnet --version
+
+      - name: Build
+        run: dotnet build src/EVE-O-Preview.sln -c Release
+
+      - name: Testes (sem desktop interativo)
+        run: dotnet test src/EveO.Tests/EveO.Tests.csproj -c Release --no-build --nologo --filter "FullyQualifiedName!~EveO.Tests.Integration&FullyQualifiedName!~GdiStress"
