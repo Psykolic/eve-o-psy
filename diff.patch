@@ -1,0 +1,403 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 9e329e3..fd399c6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -7,6 +7,11 @@ versão (medições, decisões, limitações) está em [`docs/releases`](docs/re
+ 
+ ### Corrigido
+ 
++- Miniaturas ao vivo com *Do not display previews* ativado não somem mais depois de um refresh
++  forçado: antes o registro DWM atual era descartado sem re-registrar, deixando a miniatura
++  morta até reabrir o aplicativo (issue #20). Registro invalidado no DWM agora é refeito, uma
++  falha de registro mantém o registro atual em vez de publicar um substituto inválido, e o
++  redimensionamento ignora um registro descartado.
+ - Trocar de personagem não move mais a config de spotlight (posição, tamanho, recorte) nem a
+   label para o personagem que loga em seguida no mesmo cliente. Com vários clientes na seleção
+   de personagem ao mesmo tempo, todos passavam pela chave `EVE` e a config de um personagem ia
+diff --git a/src/EveO.Core.Tests/LiveThumbnailRefreshPolicyTests.cs b/src/EveO.Core.Tests/LiveThumbnailRefreshPolicyTests.cs
+new file mode 100644
+index 0000000..772d3e1
+--- /dev/null
++++ b/src/EveO.Core.Tests/LiveThumbnailRefreshPolicyTests.cs
+@@ -0,0 +1,81 @@
++using EveOPreview.Services;
++using FluentAssertions;
++using Xunit;
++
++namespace EveO.Tests.Services
++{
++	public class LiveThumbnailRefreshPolicyTests
++	{
++		[Fact]
++		public void Test_ShouldRegister_SemMiniatura_SempreRegistra()
++		{
++			LiveThumbnailRefreshPolicy.ShouldRegister(
++				hasThumbnail: false,
++				isThumbnailValid: false,
++				forceRefresh: false,
++				preventPreviews: true).Should().BeTrue();
++		}
++
++		[Fact]
++		public void Test_ShouldRegister_RegistroInvalido_ReRegistraMesmoSemRefreshForcado()
++		{
++			LiveThumbnailRefreshPolicy.ShouldRegister(
++				hasThumbnail: true,
++				isThumbnailValid: false,
++				forceRefresh: false,
++				preventPreviews: false).Should().BeTrue();
++
++			LiveThumbnailRefreshPolicy.ShouldRegister(
++				hasThumbnail: true,
++				isThumbnailValid: false,
++				forceRefresh: false,
++				preventPreviews: true).Should().BeTrue();
++		}
++
++		[Fact]
++		public void Test_ShouldRegister_PreventPreviewsComRefreshForcado_MantemRegistroAtual()
++		{
++			LiveThumbnailRefreshPolicy.ShouldRegister(
++				hasThumbnail: true,
++				isThumbnailValid: true,
++				forceRefresh: true,
++				preventPreviews: true).Should().BeFalse();
++		}
++
++		[Fact]
++		public void Test_ShouldRegister_PreviewsAtivasComRefreshForcado_RegistraSubstituto()
++		{
++			LiveThumbnailRefreshPolicy.ShouldRegister(
++				hasThumbnail: true,
++				isThumbnailValid: true,
++				forceRefresh: true,
++				preventPreviews: false).Should().BeTrue();
++		}
++
++		[Fact]
++		public void Test_ShouldRegister_RefreshNaoForcadoComRegistroValido_NaoFazNada()
++		{
++			LiveThumbnailRefreshPolicy.ShouldRegister(
++				hasThumbnail: true,
++				isThumbnailValid: true,
++				forceRefresh: false,
++				preventPreviews: false).Should().BeFalse();
++		}
++
++		[Fact]
++		public void Test_ShouldPublishThumbnail_SoPublicaCandidatoValido()
++		{
++			LiveThumbnailRefreshPolicy.ShouldPublishThumbnail(
++				hasCandidate: true,
++				candidateIsValid: true).Should().BeTrue();
++
++			LiveThumbnailRefreshPolicy.ShouldPublishThumbnail(
++				hasCandidate: true,
++				candidateIsValid: false).Should().BeFalse();
++
++			LiveThumbnailRefreshPolicy.ShouldPublishThumbnail(
++				hasCandidate: false,
++				candidateIsValid: false).Should().BeFalse();
++		}
++	}
++}
+diff --git a/src/EveO.Core/LiveThumbnailRefreshPolicy.cs b/src/EveO.Core/LiveThumbnailRefreshPolicy.cs
+new file mode 100644
+index 0000000..1e5c7d9
+--- /dev/null
++++ b/src/EveO.Core/LiveThumbnailRefreshPolicy.cs
+@@ -0,0 +1,35 @@
++namespace EveOPreview.Services
++{
++	/// <summary>
++	/// Regras puras de atualização da miniatura DWM (issue #20).
++	/// Ficam em EveO.Core para serem testáveis no Linux, sem WinForms.
++	/// </summary>
++	public static class LiveThumbnailRefreshPolicy
++	{
++		/// <summary>
++		/// Indica se um refresh deve registrar uma nova miniatura no DWM.
++		/// Sem miniatura ou com o registro inválido sempre registra; com um
++		/// registro válido só um refresh forçado registra — e nunca quando as
++		/// previews estão desativadas, caso em que o registro atual é mantido.
++		/// </summary>
++		public static bool ShouldRegister(bool hasThumbnail, bool isThumbnailValid, bool forceRefresh, bool preventPreviews)
++		{
++			if (!hasThumbnail || !isThumbnailValid)
++			{
++				return true;
++			}
++
++			return forceRefresh && !preventPreviews;
++		}
++
++		/// <summary>
++		/// Indica se a miniatura recém-registrada pode substituir a atual. Um candidato
++		/// ausente ou inválido nunca substitui: manter o registro anterior evita deixar
++		/// a miniatura morta quando o registro novo falha (issue #20).
++		/// </summary>
++		public static bool ShouldPublishThumbnail(bool hasCandidate, bool candidateIsValid)
++		{
++			return hasCandidate && candidateIsValid;
++		}
++	}
++}
+diff --git a/src/EveO.Core/Services/Interface/IDwmThumbnail.cs b/src/EveO.Core/Services/Interface/IDwmThumbnail.cs
+index 1db0f90..7d24efa 100644
+--- a/src/EveO.Core/Services/Interface/IDwmThumbnail.cs
++++ b/src/EveO.Core/Services/Interface/IDwmThumbnail.cs
+@@ -9,6 +9,9 @@ namespace EveOPreview.Services
+ 	/// </summary>
+ 	public interface IDwmThumbnail : IDisposable
+ 	{
++		/// <summary>Indica se a miniatura ainda tem um registro válido no DWM.</summary>
++		bool IsValid { get; }
++
+ 		void Register(IntPtr destination, IntPtr source);
+ 		void Unregister();
+ 
+diff --git a/src/EveO.Infrastructure/Services/Implementation/DwmThumbnail.cs b/src/EveO.Infrastructure/Services/Implementation/DwmThumbnail.cs
+index 1293398..241852f 100644
+--- a/src/EveO.Infrastructure/Services/Implementation/DwmThumbnail.cs
++++ b/src/EveO.Infrastructure/Services/Implementation/DwmThumbnail.cs
+@@ -19,6 +19,10 @@ namespace EveOPreview.Services.Implementation
+ 			this._handle = new SafeDwmThumbnailHandle();
+ 		}
+ 
++		// Um SafeHandle fechado pode manter o último valor numérico: IsClosed precisa
++		// ser checado além de IsInvalid para não usar um registro já descartado.
++		public bool IsValid => !this._handle.IsClosed && !this._handle.IsInvalid;
++
+ 		public void Register(IntPtr destination, IntPtr source)
+ 		{
+ 			this._properties = new DWM_THUMBNAIL_PROPERTIES();
+@@ -81,7 +85,7 @@ namespace EveOPreview.Services.Implementation
+ 
+ 		public void Update()
+ 		{
+-			if ((!this._windowManager.IsCompositionEnabled) || this._handle.IsInvalid)
++			if ((!this._windowManager.IsCompositionEnabled) || !this.IsValid)
+ 			{
+ 				return;
+ 			}
+diff --git a/src/EveO.Presentation/View/Implementation/LiveThumbnailView.cs b/src/EveO.Presentation/View/Implementation/LiveThumbnailView.cs
+index ac6f768..e567e86 100644
+--- a/src/EveO.Presentation/View/Implementation/LiveThumbnailView.cs
++++ b/src/EveO.Presentation/View/Implementation/LiveThumbnailView.cs
+@@ -24,19 +24,41 @@ namespace EveOPreview.View
+ 
+ 		protected override void RefreshThumbnail(bool forceRefresh)
+ 		{
++			IDwmThumbnail currentThumbnail = this._thumbnail;
++
++			// Com as previews desativadas um refresh forçado mantém o registro atual:
++			// descartá-lo sem registrar um substituto deixava a miniatura morta para
++			// sempre (issue #20). Registro ausente ou inválido sempre é refeito.
++			if (!LiveThumbnailRefreshPolicy.ShouldRegister(
++				currentThumbnail != null,
++				currentThumbnail != null && currentThumbnail.IsValid,
++				forceRefresh,
++				this.IsPreventPreviews()))
++			{
++				return;
++			}
++
+ 			// To prevent flickering the old broken thumbnail is removed AFTER the new shiny one is created
+-			IDwmThumbnail obsoleteThumbnail = forceRefresh ? this._thumbnail : null;
++			if (!this.RegisterThumbnail())
++			{
++				// Registro novo falhou: mantém o atual em vez de publicar um substituto
++				// inválido e descartar o que ainda funciona (issue #20).
++				return;
++			}
+ 
+-			if ((this._thumbnail == null) || forceRefresh && ! this.IsPreventPreviews() )
++			if (!ReferenceEquals(currentThumbnail, this._thumbnail))
+ 			{
+-				this.RegisterThumbnail();
++				currentThumbnail?.Dispose();
+ 			}
+-			
+-			obsoleteThumbnail?.Dispose();
+ 		}
+ 
+ 		protected override void ResizeThumbnail(int baseWidth, int baseHeight, int highlightWidthTop, int highlightWidthRight, int highlightWidthBottom, int highlightWidthLeft)
+ 		{
++			if ((this._thumbnail == null) || !this._thumbnail.IsValid)
++			{
++				return; // Registro descartado: não há miniatura para redimensionar (issue #20)
++			}
++
+ 			var left = 0 + highlightWidthLeft;
+ 			var top = 0 + highlightWidthTop;
+ 			var right = baseWidth - highlightWidthRight;
+@@ -53,16 +75,37 @@ namespace EveOPreview.View
+ 			this._thumbnail.Update();
+ 		}
+ 
+-		private void RegisterThumbnail()
++		private bool RegisterThumbnail()
+ 		{
+-			this._thumbnail = this.WindowManager.GetLiveThumbnail(this.Handle, this.Id);
+-			if (!this.SourceRegion.IsEmpty)
++			IDwmThumbnail candidate = this.WindowManager.GetLiveThumbnail(this.Handle, this.Id);
++			if (candidate != null)
+ 			{
+-				this._thumbnail.SetSourceRegion(this.SourceRegion);
++				if (!this.SourceRegion.IsEmpty)
++				{
++					candidate.SetSourceRegion(this.SourceRegion);
++				}
++
++				candidate.Move(this._startLocation.X, this._startLocation.Y, this._endLocation.X, this._endLocation.Y);
++				candidate.Update();
+ 			}
+ 
+-			this._thumbnail.Move(this._startLocation.X, this._startLocation.Y, this._endLocation.X, this._endLocation.Y);
+-			this._thumbnail.Update();
++			return TryPublishThumbnail(ref this._thumbnail, candidate);
++		}
++
++		/// <summary>
++		/// Publica o candidato só se ele tiver um registro válido; caso contrário o
++		/// registro atual é mantido e o candidato é descartado (issue #20).
++		/// </summary>
++		internal static bool TryPublishThumbnail(ref IDwmThumbnail current, IDwmThumbnail candidate)
++		{
++			if (!LiveThumbnailRefreshPolicy.ShouldPublishThumbnail(candidate != null, candidate != null && candidate.IsValid))
++			{
++				candidate?.Dispose();
++				return false;
++			}
++
++			current = candidate;
++			return true;
+ 		}
+ 
+ 		protected override void OnSourceRegionChanged()
+diff --git a/src/EveO.Tests/Windows/DwmThumbnailLifecycleTests.cs b/src/EveO.Tests/Windows/DwmThumbnailLifecycleTests.cs
+index 7f13396..1952cf0 100644
+--- a/src/EveO.Tests/Windows/DwmThumbnailLifecycleTests.cs
++++ b/src/EveO.Tests/Windows/DwmThumbnailLifecycleTests.cs
+@@ -1,3 +1,4 @@
++using System.Reflection;
+ using EveOPreview.Services;
+ using EveOPreview.Services.Implementation;
+ using EveOPreview.Services.Interop;
+@@ -49,6 +50,21 @@ public sealed class DwmThumbnailLifecycleTests
+         thumbnail.Dispose();
+     }
+ 
++    [Fact]
++    public void SemComposicao_RegistroFicaInvalido()
++    {
++        var thumbnail = Criar(composicao: false);
++
++        thumbnail.Register(new IntPtr(1), new IntPtr(2));
++        thumbnail.IsValid.Should().BeFalse();
++
++        thumbnail.Unregister();
++        thumbnail.IsValid.Should().BeFalse();
++
++        thumbnail.Dispose();
++        thumbnail.IsValid.Should().BeFalse();
++    }
++
+     [Fact]
+     public void Dispose_NaoLancaSemComposicao()
+     {
+@@ -60,4 +76,25 @@ public sealed class DwmThumbnailLifecycleTests
+         // Depois do Dispose o objeto continua utilizável para Update (no-op).
+         thumbnail.Update();
+     }
++
++    [Fact]
++    public void RegistroValido_DeixaDeSerValidoQuandoHandleEhFechado()
++    {
++        var thumbnail = Criar(composicao: false);
++        var handle = new SafeDwmThumbnailHandle(new IntPtr(0x1234));
++
++        var campoHandle = typeof(DwmThumbnail).GetField("_handle", BindingFlags.Instance | BindingFlags.NonPublic);
++        Assert.NotNull(campoHandle);
++        campoHandle!.SetValue(thumbnail, handle);
++
++        thumbnail.IsValid.Should().BeTrue();
++
++        handle.Dispose();
++
++        // Um SafeHandle fechado conserva o último valor numérico: IsValid precisa
++        // rejeitar IsClosed para não usar um registro já descartado (issue #20).
++        handle.IsClosed.Should().BeTrue();
++        handle.IsInvalid.Should().BeFalse();
++        thumbnail.IsValid.Should().BeFalse();
++    }
+ }
+diff --git a/src/EveO.Tests/Windows/LiveThumbnailViewPublishTests.cs b/src/EveO.Tests/Windows/LiveThumbnailViewPublishTests.cs
+new file mode 100644
+index 0000000..bf7618d
+--- /dev/null
++++ b/src/EveO.Tests/Windows/LiveThumbnailViewPublishTests.cs
+@@ -0,0 +1,63 @@
++using EveOPreview.Services;
++using EveOPreview.View;
++
++namespace EveO.Tests.Windows;
++
++/// <summary>
++/// Issue #20: um candidato inválido não pode substituir o registro atual, e o
++/// registro anterior só pode ser descartado depois de um substituto válido.
++/// </summary>
++public sealed class LiveThumbnailViewPublishTests
++{
++    [Fact]
++    public void CandidatoInvalido_MantemRegistroAtualEDescartaCandidato()
++    {
++        var atual = new Mock<IDwmThumbnail>();
++        atual.SetupGet(t => t.IsValid).Returns(true);
++        var candidato = new Mock<IDwmThumbnail>();
++        candidato.SetupGet(t => t.IsValid).Returns(false);
++
++        IDwmThumbnail publicado = atual.Object;
++
++        var resultado = LiveThumbnailView.TryPublishThumbnail(ref publicado, candidato.Object);
++
++        resultado.Should().BeFalse();
++        publicado.Should().BeSameAs(atual.Object);
++        atual.Verify(t => t.Dispose(), Times.Never);
++        candidato.Verify(t => t.Dispose(), Times.Once);
++    }
++
++    [Fact]
++    public void CandidatoValido_SubstituiRegistroAtual()
++    {
++        var atual = new Mock<IDwmThumbnail>();
++        atual.SetupGet(t => t.IsValid).Returns(true);
++        var candidato = new Mock<IDwmThumbnail>();
++        candidato.SetupGet(t => t.IsValid).Returns(true);
++
++        IDwmThumbnail publicado = atual.Object;
++
++        var resultado = LiveThumbnailView.TryPublishThumbnail(ref publicado, candidato.Object);
++
++        resultado.Should().BeTrue();
++        publicado.Should().BeSameAs(candidato.Object);
++        // O descarte do anterior é feito por RefreshThumbnail, depois de publicar.
++        atual.Verify(t => t.Dispose(), Times.Never);
++        candidato.Verify(t => t.Dispose(), Times.Never);
++    }
++
++    [Fact]
++    public void CandidatoAusente_MantemRegistroAtual()
++    {
++        var atual = new Mock<IDwmThumbnail>();
++        atual.SetupGet(t => t.IsValid).Returns(true);
++
++        IDwmThumbnail publicado = atual.Object;
++
++        var resultado = LiveThumbnailView.TryPublishThumbnail(ref publicado, null!);
++
++        resultado.Should().BeFalse();
++        publicado.Should().BeSameAs(atual.Object);
++        atual.Verify(t => t.Dispose(), Times.Never);
++    }
++}
