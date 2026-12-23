@@ -20,9 +20,15 @@ Forgejo — aqui é o único lugar onde o texto sobreviveu.
 | [8.3.9](8.3.9.md) | Spotlight: aparece no login, resize não volta no meio do gesto e Lock não bloqueia |
 | [8.3.11](8.3.11.md) | Corrige o diálogo de criação e edição de grupos encoberto pela janela principal |
 | [8.3.10](8.3.10.md) | Fase 3 do layout: tema escuro (azul-marinho + mint) com interruptor no General |
+| [8.3.12](8.3.12.md) | Localização pt-BR e correções da janela de configuração |
+| [8.3.13](8.3.13.md) | Configuração não é mais sobrescrita ao iniciar; defaults do dono |
+| [8.3.14](8.3.14.md) | Correções de interface: botão desabilitado no tema escuro, combo de animação e aba Sobre |
+| [8.3.15](8.3.15.md) | Diagnóstico sob demanda na bandeja; fixes de miniatura (#176) e troca de personagem (#19) |
 
-A partir da 8.3.1 a fonte da verdade é a release no Forgejo (`scripts/release.sh` publica o corpo).
-Estas notas são histórico, não são republicadas.
+Até 14/12/2026 a fonte da verdade era a release no Forgejo (`scripts/release.sh` publicava o
+corpo). Desde 15/12/2026 o repositório canônico é o GitHub (`Psykolic/eve-o-psy`); as notas
+continuam em `docs/releases` e no corpo da release. Estas notas são histórico, não são
+republicadas.
 
 ## Dois pacotes por release
 
