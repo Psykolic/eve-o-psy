@@ -3,20 +3,29 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O detalhe de cada
 versão (medições, decisões, limitações) está em [`docs/releases`](docs/releases).
 
-## [Não publicado]
+## [8.3.15] — 2026-12-23
+
+### Adicionado
+
+- **Diagnóstico sob demanda** no menu da bandeja (issue #17): captura estado do app
+  (views/spotlights do ThumbnailManager, operações recentes, cauda do log de métricas e
+  configuração) em `diagnosticos/` na pasta do programa, com retenção de 5 arquivos, e
+  pergunta se o usuário quer reiniciar o app.
 
 ### Alterado
 
-- A esteira do projeto passou a ser o **Forgejo**; o **GitHub** é espelho público, sincronizado
-  FJ→GH.
+- A esteira do projeto passou a ser o **GitHub** (`Psykolic/eve-o-psy`); o Forgejo foi
+  desativado em 15/12/2026 e as issues históricas estão arquivadas em
+  `docs/issues-archived/`.
 
 ### Corrigido
 
-- Trocar de personagem não move mais a config de spotlight (posição, tamanho, recorte) nem a
-  label para o personagem que loga em seguida no mesmo cliente. Com vários clientes na seleção
-  de personagem ao mesmo tempo, todos passavam pela chave `EVE` e a config de um personagem ia
-  parar em outro ou se perdia. Agora a config fica com o personagem e o spotlight do cliente é
-  recriado com a config de quem logou.
+- **Miniatura com `PreventPreviews` ligado** (#176 / issue #20): o refresh forçado não
+  descarta mais o registro DWM sem substituto, que deixava a view apontando para uma
+  miniatura já liberada.
+- **Troca de personagem** (#19): spotlight (posição, tamanho, recorte) e label não passam
+  mais de um personagem para outro nem se perdem quando vários clientes logam juntos;
+  a config fica com o personagem e o spotlight é recriado com a config de quem logou.
 
 ## [8.3.11] — 2026-11-23
 

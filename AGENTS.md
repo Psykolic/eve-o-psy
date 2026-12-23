@@ -8,9 +8,8 @@ Produto: EVE-O Preview (WinForms, .NET 8, GPL-3.0). Idioma de resposta: pt-BR.
 ./scripts/gate.sh    # restore + build Release + testes de núcleo — contrato único
 ```
 
-CI canônica: `.forgejo/workflows/ci.yml` no Forgejo (`ess-linux` gate + pacote;
-`ess-windows` build + testes). O GitHub é espelho público; o
-`.github/workflows` antigo não é a esteira.
+CI canônica: `.github/workflows/build-test.yml` no GitHub (Linux, Windows, desktop e
+Package). O diretório `.forgejo/` é histórico da esteira desativada em 15/12/2026.
 
 ## Regras duras
 
